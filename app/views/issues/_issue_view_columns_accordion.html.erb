@@ -3,6 +3,12 @@
     <%= stylesheet_link_tag 'issue_view_columns_cards', plugin: 'redmine_issue_tree_columns' %>
   <% end %>
 <% end %>
+<% if !@issue.leaf? && ivc_subject_layout_enabled? %>
+  <% content_for :header_tags do %>
+    <%= javascript_include_tag 'issue_view_columns_subject', plugin: 'redmine_issue_tree_columns' %>
+  <% end %>
+  <div class="ivc-subject-config" hidden></div>
+<% end %>
 <% if ivc_accordion_active?(@issue) %>
   <% content_for :header_tags do %>
     <%= stylesheet_link_tag 'issue_view_columns_accordion', plugin: 'redmine_issue_tree_columns' %>

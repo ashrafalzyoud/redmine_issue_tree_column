@@ -8,7 +8,7 @@ Redmine::Plugin.register :redmine_issue_tree_columns do
   project_module :issue_view_columns do
     permission :manage_issue_view_columns, { issue_view_columns: [:index, :update] }, { require: :member }
   end
-  settings default: { "accordion_enabled" => "1" }, partial: "settings/issue_view_columns_settings"
+  settings default: { "accordion_enabled" => "1", "subject_layout_enabled" => "1" }, partial: "settings/issue_view_columns_settings"
 end
 
 # Redmine (6+/7) already runs this file inside its own to_prepare block (and on every reload),

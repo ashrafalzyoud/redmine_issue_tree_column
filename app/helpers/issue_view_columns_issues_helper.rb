@@ -31,6 +31,10 @@ module IssueViewColumnsIssuesHelper
     s.is_a?(Hash) ? s : {}
   end
 
+  def ivc_subject_layout_enabled?
+    ivc_settings["subject_layout_enabled"] != "0"
+  end
+
   def ivc_accordion_enabled?
     ivc_settings["accordion_enabled"] != "0"
   end

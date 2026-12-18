@@ -11,3 +11,4 @@ ar:
   label_ivc_accordion: "شجرة المهام الفرعية"
   label_ivc_accordion_enabled: "السماح بطي وفتح شجرة المهام الفرعية"
   project_module_issue_view_columns: "أعمدة وشجرة المهام الفرعية"
+  label_ivc_subject_layout_enabled: "عرض موضوع المهمة الفرعية بسطر واحد: الرقم والموضوع وشرائح نوع البند والمشروع (والموضوع المشترك ينتقل لعنوان العمود)"

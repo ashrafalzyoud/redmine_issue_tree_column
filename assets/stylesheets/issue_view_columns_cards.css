@@ -95,3 +95,13 @@
 
 /* keep Redmine's own spacing for the "add" / title line above the card */
 #issue_tree > p, #relations > p { margin-block-end: 2px; }
+
+/* ---- one-line subject: [#id] subject (chips) ---- */
+.ivc-subj { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; max-inline-size: calc(100% - 34px); white-space: nowrap; }
+.ivc-id { flex: 0 0 auto; background: var(--ivc-accent, #2563eb); color: #fff !important; border-radius: 6px;
+  padding: 1px 8px; font-size: 12px; font-weight: 600; text-decoration: none !important; }
+.ivc-title { flex: 0 0 auto; font-weight: 600; color: #1e3a5f; }
+.ivc-chip { flex: 0 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11px; border-radius: 999px;
+  padding: 1px 9px; border: 1px solid var(--ivc-line, #d5deeb); background: #fff; color: #475569; }
+.ivc-chip-project { color: #64748b; background: #f1f5f9; border-color: #d5deeb; max-inline-size: 220px; }
+#issue_tree tr.issue.closed .ivc-title { font-weight: 500; }

@@ -12,3 +12,4 @@ en:
   label_ivc_accordion: "Subtask tree"
   label_ivc_accordion_enabled: "Allow collapsing and expanding the subtask tree"
   project_module_issue_view_columns: "Issue tree & columns"
+  label_ivc_subject_layout_enabled: "Show subtask subject on one line: #id, subject, tracker and project chips (common subject moves to the column header)"
