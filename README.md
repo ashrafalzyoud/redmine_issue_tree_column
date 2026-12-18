@@ -24,7 +24,7 @@ Redmine plugin for the issue page. It combines two things:
 
 ```
 cd redmine/plugins
-git clone https://github.com/ashrafalzyoud/redmine_issue_tree_columns.git
+git clone https://github.com/ashrafalzyoud/redmine_issue_tree_column.git redmine_issue_tree_columns
 cd ..
 bundle exec rake redmine:plugins:migrate RAILS_ENV=production NAME=redmine_issue_tree_columns
 ```
