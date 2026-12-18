@@ -40,7 +40,7 @@
   }
 
   // ONLY the custom-field columns chosen in the settings (data-header-fields) move to the header, and only when
-  // they have the SAME non-empty value in every row ("Name: value")
+  // all their non-empty values are the SAME (rows where the field is empty are ignored) ("Name: value")
   function extractCommonColumns($table, allowed) {
     var common = [];
     var $rows = $table.find('> tbody > tr.issue');
@@ -51,10 +51,12 @@
       if (!m || $(this).hasClass('ivc-hide-col') || allowed.indexOf(m[0].trim()) < 0) { return; }
       var idx = $(this).index(), cls = m[0].trim();
       var vals = $rows.map(function () { return $(this).children('td').eq(idx).text().replace(/\s+/g, ' ').trim(); }).get();
-      if (!vals[0] || !vals.every(function (v) { return v === vals[0]; })) { return; }
+      // empty cells are ignored (the field may exist only on some trackers); the rest must all be equal
+      var filled = vals.filter(function (v) { return v; });
+      if (!filled.length || !filled.every(function (v) { return v === filled[0]; })) { return; }
       var $th = $table.find('> thead tr').first().children('th').eq(idx - offset);
       if (!$th.length) { return; }
-      common.push({ name: $th.text().trim(), value: vals[0] });
+      common.push({ name: $th.text().trim(), value: filled[0] });
       $rows.each(function () { $(this).children('td').eq(idx).addClass('ivc-hide-col'); });
       $th.addClass('ivc-hide-col');
     });
