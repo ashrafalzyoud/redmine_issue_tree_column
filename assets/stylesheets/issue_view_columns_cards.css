@@ -81,8 +81,15 @@
 
 #issue_tree table.list.issues tr.issue:hover > td,
 #relations table.list.issues tr.issue:hover > td { background-color: #fff; box-shadow: 0 1px 6px rgba(30, 58, 95, 0.12); }
+/* selected row: core paints it dark blue with white text; here the cell is pale blue, so keep the text dark */
+#issue_tree table.list.issues tr.issue.context-menu-selection,
+#relations table.list.issues tr.issue.context-menu-selection { background-color: transparent !important; color: #1e3a5f !important; }
 #issue_tree table.list.issues tr.issue.context-menu-selection > td,
-#relations table.list.issues tr.issue.context-menu-selection > td { background-color: #dbeafe; }
+#relations table.list.issues tr.issue.context-menu-selection > td { background-color: #dbeafe !important; color: #1e3a5f !important; }
+#issue_tree table.list.issues tr.issue.context-menu-selection a:not(.ivc-id),
+#relations table.list.issues tr.issue.context-menu-selection a:not(.ivc-id) { color: #1e3a5f !important; }
+#issue_tree table.list.issues tr.issue.context-menu-selection svg.icon-svg,
+#relations table.list.issues tr.issue.context-menu-selection svg.icon-svg { stroke: #1e3a5f !important; }
 #issue_tree table.list.issues tr.issue.closed > td,
 #relations table.list.issues tr.issue.closed > td { opacity: .72; }
 
