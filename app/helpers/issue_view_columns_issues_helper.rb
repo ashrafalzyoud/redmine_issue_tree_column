@@ -33,7 +33,7 @@ module IssueViewColumnsIssuesHelper
   end
 
   # Redmine returns ONLY the saved hash once the settings were saved, so new keys need their own defaults
-  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "", "client_filter_limit" => "200",
+  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "", "client_filter_limit" => "200", "hidden_fields" => "372",
                            "name_rules" => "شركة عطاءات={372}\nدفعة عطاءات=دفعة إلى {372}" }.freeze
 
   def ivc_setting(key)
@@ -92,6 +92,7 @@ module IssueViewColumnsIssuesHelper
     ids = []
     ids += ivc_item_field_ids if ivc_item_label_active?
     ids += ivc_name_rule_field_ids if ivc_subject_layout_enabled?
+    ids += ivc_parse_id_list(ivc_setting("hidden_fields")) if ivc_subject_layout_enabled?
     ids.uniq!
     return [] if ids.empty?
     fields = IssueCustomField.visible.where(id: ids).index_by(&:id)
@@ -102,7 +103,13 @@ module IssueViewColumnsIssuesHelper
   def ivc_item_hidden_column_names(issue)
     chosen = ivc_configured_columns(issue).map { |c| c.name.to_s }
     chosen = (Setting.respond_to?(:related_issues_default_columns) ? Setting.related_issues_default_columns : %w[status assigned_to done_ratio]) if chosen.empty?
-    ivc_item_label_columns(issue).map { |c| c.name.to_s } - chosen
+    (ivc_item_label_columns(issue).map { |c| c.name.to_s } - chosen) | ivc_hidden_field_names
+  end
+
+  # Custom-field columns that are never shown (their value is already used elsewhere, e.g. in a row name rule).
+  # They are still rendered by Redmine, only hidden in the browser, so name rules can read them.
+  def ivc_hidden_field_names
+    ivc_parse_id_list(ivc_setting("hidden_fields")).map { |id| "cf_#{id}" }
   end
 
   def ivc_settings

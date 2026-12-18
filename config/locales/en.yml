@@ -32,6 +32,8 @@ en:
   label_ivc_summary_enabled: "Show a summary table (level 3 and level 4 counts per item) under the subtasks"
   label_ivc_name_rules: "Name rows of a tracker after a custom field"
   text_ivc_name_rules: "One line per tracker: tracker id or name = template; {372} is the value of custom field 372. Example: Bidder={372}"
+  label_ivc_hidden_fields: "Custom-field columns always hidden"
+  text_ivc_hidden_fields: "Comma-separated field ids, e.g. 372. Their values stay available to name rules but the column is not shown."
   label_ivc_filter_open: "Open"
   label_ivc_filter_closed: "Closed"
   label_ivc_filter_all: "All"

@@ -31,6 +31,8 @@ ar:
   label_ivc_summary_enabled: "عرض جدول ملخص (أعداد المستوى 3 والمستوى 4 لكل بند) تحت المهام الفرعية"
   label_ivc_name_rules: "تسمية صفوف التراكرز بحقل مخصص"
   text_ivc_name_rules: "سطر لكل تراكر: رقم أو اسم التراكر = القالب، وما بين { } هو رقم حقل مخصص. مثال: شركة عطاءات={372}"
+  label_ivc_hidden_fields: "أعمدة حقول مخصصة مخفية دائماً"
+  text_ivc_hidden_fields: "أرقام الحقول، مفصولة بفاصلة، مثل 372. تبقى قيمتها متاحة لقواعد التسمية لكن العمود لا يظهر في الجدول."
   label_ivc_filter_open: "مفتوحة"
   label_ivc_filter_closed: "مغلقة"
   label_ivc_filter_all: "الكل"
