@@ -75,6 +75,9 @@
     var cells = $tds.map(function () { return parseCell($(this)); }).get();
     if (cells.some(function (c) { return !c; })) { return; } // unknown markup: leave Redmine's own rendering
 
+    // Redmine omits the project name when the row is in the parent's project: fill it in so it is always known
+    var parentProject = $cfg.attr('data-parent-project') || '';
+    if (parentProject) { cells.forEach(function (c) { if (!c.project) { c.project = parentProject; } }); }
     var $headSubject = $table.find('> thead th').first();
     var sameSubject = cells.length > 1 && $headSubject.length &&
       cells.every(function (c) { return c.subject && c.subject === cells[0].subject; });
