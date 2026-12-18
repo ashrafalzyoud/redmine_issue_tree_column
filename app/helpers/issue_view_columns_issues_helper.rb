@@ -155,6 +155,63 @@ module IssueViewColumnsIssuesHelper
     issue.descendants.where(id: ids)
   end
 
+  # ---- summary under the subtasks table: per direct child, how many level-3 and level-4 descendants it has ----
+  IVC_SUMMARY_MAX_ROWS = 100
+
+  def ivc_summary_enabled?
+    ivc_settings["summary_enabled"] != "0"
+  end
+
+  def ivc_summary_label(level)
+    key = "summary_label_l#{level}"
+    ivc_settings[key].to_s.strip.presence || l("label_ivc_summary_l#{level}")
+  end
+
+  # name of a direct child in the summary: tracker name, plus (general/sub/commitment) for work-item trackers
+  def ivc_summary_item_name(child)
+    name = child.tracker.name
+    return name unless ivc_item_label_active? && ivc_item_tracker_names.include?(name)
+    vals = ivc_item_field_ids.map do |id|
+      cv = child.custom_values.detect { |v| v.custom_field_id == id }
+      cv && show_value(cv, false).to_s.strip.presence
+    end.compact
+    vals.empty? ? name : "#{name} (#{vals.map { |v| "\u2068#{v}\u2069" }.join(' / ')})"
+  end
+
+  # { rows: [{ issue:, name:, l3:, l4: }], total3:, total4: } or nil when there is nothing to summarize
+  def ivc_level_summary(issue)
+    return nil if !ivc_summary_enabled? || issue.leaf?
+    pairs = issue.descendants.visible.reorder(nil).pluck(:id, :parent_id)
+    parent = pairs.to_h
+    child_ids = pairs.select { |_, pid| pid == issue.id }.map(&:first)
+    return nil if child_ids.empty? || child_ids.size > IVC_SUMMARY_MAX_ROWS
+
+    info = {}
+    find = nil
+    find = lambda do |id|
+      next info[id] if info.key?(id)
+      pid = parent[id]
+      info[id] =
+        if pid == issue.id then [id, 1]
+        elsif pid && parent.key?(pid)
+          top, depth = find.call(pid)
+          top ? [top, depth + 1] : nil
+        end
+    end
+    l3 = Hash.new(0)
+    l4 = Hash.new(0)
+    parent.each_key do |id|
+      top, depth = find.call(id)
+      l3[top] += 1 if depth == 2
+      l4[top] += 1 if depth == 3
+    end
+    return nil if l3.empty? && l4.empty?
+
+    children = Issue.where(id: child_ids).preload(:tracker, :custom_values).sort_by(&:lft)
+    rows = children.map { |c| { issue: c, name: ivc_summary_item_name(c), l3: l3[c.id], l4: l4[c.id] } }
+    { rows: rows, total3: rows.sum { |r| r[:l3] }, total4: rows.sum { |r| r[:l4] } }
+  end
+
   def ivc_accordion_enabled?
     ivc_settings["accordion_enabled"] != "0"
   end

@@ -1,0 +1,32 @@
+<% summary = ivc_level_summary(@issue) %>
+<% if summary %>
+  <% content_for :header_tags do %>
+    <%= javascript_include_tag 'issue_view_columns_summary', plugin: 'redmine_issue_tree_columns' %>
+  <% end %>
+  <div id="ivc-summary" class="ivc-summary" hidden>
+    <div class="ivc-summary-title"><%= l(:label_ivc_summary_title) %></div>
+    <table class="ivc-sum">
+      <thead>
+        <tr>
+          <th><%= l(:label_ivc_summary_item) %></th>
+          <th><span class="ivc-lv">3</span><%= ivc_summary_label(3) %></th>
+          <th><span class="ivc-lv">4</span><%= ivc_summary_label(4) %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% summary[:rows].each do |r| %>
+          <tr>
+            <td><%= link_to "##{r[:issue].id}", issue_path(r[:issue]), class: 'ivc-sum-id' %><%= r[:name] %></td>
+            <td><span class="ivc-n ivc-n3<%= ' ivc-zero' if r[:l3].zero? %>"><%= r[:l3] %></span></td>
+            <td><span class="ivc-n ivc-n4<%= ' ivc-zero' if r[:l4].zero? %>"><%= r[:l4] %></span></td>
+          </tr>
+        <% end %>
+        <tr class="ivc-sum-total">
+          <td><%= l(:label_total) %></td>
+          <td><span class="ivc-n ivc-n3"><%= summary[:total3] %></span></td>
+          <td><span class="ivc-n ivc-n4"><%= summary[:total4] %></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<% end %>

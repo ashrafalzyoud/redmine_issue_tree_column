@@ -23,6 +23,7 @@
               mode: ivc_subtasks_mode(@issue), client: ivc_client_filter?(@issue),
               count_open: counts[:open], count_closed: counts[:closed], count_all: counts[:all] } %>
 <% end %>
+<%= render 'issues/issue_view_columns_summary' %>
 <% if ivc_accordion_active?(@issue) %>
   <% content_for :header_tags do %>
     <%= stylesheet_link_tag 'issue_view_columns_accordion', plugin: 'redmine_issue_tree_columns' %>

@@ -138,3 +138,23 @@ tr.ivc-filtered { display: none !important; }
 .ivc-filter button.ivc-on { background: #1e3a5f; color: #fff; }
 .ivc-filter-count { font-size: 11px; background: rgba(30, 58, 95, .12); border-radius: 999px; padding: 0 7px; }
 .ivc-filter button.ivc-on .ivc-filter-count { background: rgba(255, 255, 255, .25); }
+
+/* level summary under the subtasks table */
+.ivc-summary { margin-block: 12px 4px; padding: 10px 12px 8px; border: 1px solid #d5deeb; border-radius: 14px;
+  background: linear-gradient(#f8fafd, #eef3fa); box-shadow: 0 2px 10px rgba(30, 58, 95, .07); }
+.ivc-summary-title { margin: 0 4px 6px; font-weight: 700; color: #1e3a5f; }
+table.ivc-sum { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+table.ivc-sum th { background: #1e3a5f; color: #fff; padding: 8px 12px; font-size: 12px; font-weight: 600; text-align: center; }
+table.ivc-sum th:first-child { text-align: start; border-start-start-radius: 10px; border-end-start-radius: 10px; }
+table.ivc-sum th:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; }
+.ivc-lv { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 999px; margin-inline-end: 6px; background: rgba(255, 255, 255, .18); }
+table.ivc-sum td { background: #fff; border-block: 1px solid #d5deeb; padding: 8px 12px; text-align: center; }
+table.ivc-sum td:first-child { text-align: start; font-weight: 600; color: #1e3a5f; border-inline-start: 4px solid #2563eb;
+  border-start-start-radius: 10px; border-end-start-radius: 10px; }
+table.ivc-sum td:last-child { border-inline-end: 1px solid #d5deeb; border-start-end-radius: 10px; border-end-end-radius: 10px; }
+a.ivc-sum-id { background: #2563eb; color: #fff !important; border-radius: 6px; padding: 1px 8px; font-size: 12px; margin-inline-end: 8px; text-decoration: none; }
+.ivc-n { display: inline-block; min-inline-size: 34px; padding: 2px 10px; border: 1px solid; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
+.ivc-n3 { background: #e0f5f1; color: #0f766e; border-color: #a7e0d6; }
+.ivc-n4 { background: #fff1dc; color: #b45309; border-color: #f4cf94; }
+.ivc-n.ivc-zero { background: #f1f5f9; color: #a3b1c6; border-color: #e2e8f0; }
+table.ivc-sum tr.ivc-sum-total td { background: #eef3fa; font-weight: 700; border-color: #c9d6e8; }

@@ -9,7 +9,7 @@ Redmine::Plugin.register :redmine_issue_tree_columns do
     permission :manage_issue_view_columns, { issue_view_columns: [:index, :update] }, { require: :member }
   end
   settings default: { "accordion_enabled" => "1", "subject_layout_enabled" => "1",
-                         "item_label_enabled" => "1", "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "", "status_filter_enabled" => "1", "client_filter_limit" => "200" }, partial: "settings/issue_view_columns_settings"
+                         "item_label_enabled" => "1", "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "", "status_filter_enabled" => "1", "client_filter_limit" => "200", "summary_enabled" => "1" }, partial: "settings/issue_view_columns_settings"
 end
 
 # Redmine (6+/7) already runs this file inside its own to_prepare block (and on every reload),
