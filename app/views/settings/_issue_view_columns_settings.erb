@@ -1,0 +1,27 @@
+<%= stylesheet_link_tag 'issue_view_columns', plugin: "redmine_issue_tree_columns", media: 'all'%>
+<%= javascript_include_tag(:'issue_view_default_columns', plugin: "redmine_issue_tree_columns") %>
+
+<fieldset class="box">
+  <legend>Select default columns for issue's subtasks and related issues:</legend>
+    <%= render_query_columns_selection(
+            IssueQuery.new(:column_names => Setting.plugin_redmine_issue_tree_columns["issue_view_default_columns"]),
+            :name => 'settings[issue_view_default_columns]') %>
+</fieldset>
+
+<fieldset class="box">
+  <legend><%= l(:label_ivc_accordion) %></legend>
+  <%= hidden_field_tag 'settings[accordion_enabled]', '0', id: nil %>
+  <label><%= check_box_tag 'settings[accordion_enabled]', '1', settings['accordion_enabled'] != '0' %> <%= l(:label_ivc_accordion_enabled) %></label>
+</fieldset>
+
+<style>
+.tabular.settings label {
+    margin-left: 0px !important;
+    font-weight: bold !important;
+}
+
+.tabular label {
+    text-align: right !important;
+    float: none !important;
+}
+</style>

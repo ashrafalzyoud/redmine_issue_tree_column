@@ -1,0 +1,10 @@
+<% if ivc_accordion_active?(@issue) %>
+  <% content_for :header_tags do %>
+    <%= stylesheet_link_tag 'issue_view_columns_accordion', plugin: 'redmine_issue_tree_columns' %>
+    <%= javascript_include_tag 'issue_view_columns_accordion', plugin: 'redmine_issue_tree_columns' %>
+  <% end %>
+  <div class="ivc-accordion-control" style="display:none" data-expand="<%= ivc_expand_at_first?(@issue) %>">
+    <a href="#" class="ivc-expand-all"><%= l(:list_all_expand) %></a>
+    <a href="#" class="ivc-collapse-all"><%= l(:list_all_collapse) %></a>
+  </div>
+<% end %>

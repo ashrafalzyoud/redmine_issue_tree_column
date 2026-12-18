@@ -1,0 +1,10 @@
+tr.issue.ivc-hidden { display: none; }
+
+.ivc-arrow { display: inline-block; width: 1.1em; text-align: center; }
+.ivc-arrow.ivc-toggle { cursor: pointer; user-select: none; }
+tr.ivc-open > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25BE"; }
+tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25B8"; }
+[dir="rtl"] tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25C2"; }
+
+.ivc-accordion-control.ivc-links { display: inline-block; margin-inline-start: 1em; font-size: 0.9em; }
+.ivc-accordion-control.ivc-links a { margin-inline-end: 0.8em; }
