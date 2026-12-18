@@ -32,6 +32,13 @@ module IssueViewColumnsIssuesHelper
     ivc_subject_layout_enabled? && ivc_settings["item_label_enabled"] != "0"
   end
 
+  # Redmine returns ONLY the saved hash once the settings were saved, so new keys need their own defaults
+  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418" }.freeze
+
+  def ivc_setting(key)
+    ivc_settings.key?(key) ? ivc_settings[key] : IVC_SETTING_DEFAULTS[key]
+  end
+
   def ivc_parse_id_list(str)
     str.to_s.split(/[\s,;]+/).flat_map do |part|
       if part =~ /\A(\d+)-(\d+)\z/ then ($1.to_i..$2.to_i).to_a
@@ -41,21 +48,29 @@ module IssueViewColumnsIssuesHelper
     end.uniq
   end
 
+  def ivc_item_field_ids
+    ivc_parse_id_list(ivc_setting("item_fields"))
+  end
+
   # custom field column names, in label order, e.g. ["cf_536", "cf_537", "cf_418"]
   def ivc_item_field_names
-    ivc_parse_id_list(ivc_settings["item_fields"]).map { |id| "cf_#{id}" }
+    ivc_item_field_ids.map { |id| "cf_#{id}" }
   end
 
   def ivc_item_tracker_names
-    ids = ivc_parse_id_list(ivc_settings["item_trackers"])
+    ids = ivc_parse_id_list(ivc_setting("item_trackers"))
     ids.empty? ? [] : Tracker.where(id: ids).pluck(:name)
   end
 
-  # Query columns for the label fields (they are rendered by Redmine and hidden by JS when not chosen as columns)
+  # Columns for the label fields. Built straight from the custom fields (not from the parent issue's
+  # project query) because the fields usually live in the items' project, not in the parent's project.
+  # Rendered by Redmine and hidden by JS when the user did not choose them as visible columns.
   def ivc_item_label_columns(issue)
     return [] unless ivc_item_label_active?
-    available = IssueQuery.new(project: issue.project).available_inline_columns
-    ivc_item_field_names.filter_map { |name| available.find { |c| c.name.to_s == name } }
+    ids = ivc_item_field_ids
+    return [] if ids.empty?
+    fields = IssueCustomField.visible.where(id: ids).index_by(&:id)
+    ids.filter_map { |id| fields[id] && QueryCustomFieldColumn.new(fields[id]) }
   end
 
   # label columns that the user did NOT pick as visible columns: these are hidden in the table
