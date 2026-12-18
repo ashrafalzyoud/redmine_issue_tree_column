@@ -13,10 +13,11 @@
     return e;
   }
 
+  // id first, then the tracker name: each in its own chip
   function chipsFor(tracker, id) {
     var frag = document.createDocumentFragment();
-    if (tracker) { frag.appendChild(el('span', 'ivc-anc-tr', tracker)); }
     if (id) { frag.appendChild(el('span', 'ivc-anc-id', '#' + id)); }
+    if (tracker) { frag.appendChild(el('span', 'ivc-anc-tr', tracker)); }
     return frag;
   }
 
@@ -71,7 +72,9 @@
       r.a.textContent = '';
       r.a.classList.add('ivc-anc-link');
       r.a.appendChild(chipsFor(r.tracker, r.id));
-      if (r.project) { p.insertBefore(el('span', 'ivc-anc-project', r.project), r.a); }
+      var done = r.a.classList.contains('closed');
+      if (done) { var tick = el('span', 'ivc-anc-done', '\u2713'); tick.title = r.a.getAttribute('title') || ''; p.appendChild(tick); }
+      if (r.project) { p.appendChild(el('span', 'ivc-anc-project', r.project)); }
       if (r.subject && r.subject !== titleText && r.subject !== lastShown) {
         p.appendChild(el('span', 'ivc-anc-sub', r.subject));
         lastShown = r.subject;

@@ -167,40 +167,65 @@ div.issue div.subject .ivc-lv-3 { --ivc-accent: #d97706; --ivc-tint: #fffbeb; --
 div.issue div.subject .ivc-lv-4 { --ivc-accent: #7c3aed; --ivc-tint: #f5f3ff; --ivc-line: #d4c5fb; }
 div.issue div.subject .ivc-lv-5 { --ivc-accent: #e11d48; --ivc-tint: #fff1f2; --ivc-line: #fbb6c2; }
 div.issue div.subject.ivc-chain {
-  display: flow-root; inline-size: fit-content; min-inline-size: 320px; max-inline-size: calc(100% - 70px);
-  margin-block-end: 10px; padding: 10px 16px 10px 14px; background: #fff; border: 1px solid #d5deeb; border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(30, 58, 95, 0.09);
+  display: flow-root; inline-size: fit-content; min-inline-size: 340px; max-inline-size: calc(100% - 70px);
+  margin-block-end: 12px; padding: 12px 14px 12px 14px; background: linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  border: 1px solid #d5deeb; border-radius: 16px; box-shadow: 0 2px 14px rgba(30, 58, 95, 0.10);
 }
-div.issue div.subject.ivc-chain > div,
-div.issue div.subject.ivc-chain div div { padding-inline-start: 0; }
+/* staircase: every level is indented under its parent, leaving room for the elbow arrow */
+div.issue div.subject.ivc-chain > div { padding-inline-start: 0; }
+div.issue div.subject.ivc-chain div div { padding-inline-start: 26px; }
+
+/* every level is its own coloured rectangle (same look as the rows of the subtasks card) */
 div.issue div.subject.ivc-chain p.ivc-anc,
-div.issue div.subject.ivc-chain .ivc-cur-row { position: relative; margin: 0; padding-inline-start: 28px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-div.issue div.subject.ivc-chain p.ivc-anc { padding-block: 6px; font-size: 13px; color: #475569; }
-/* timeline: dot + connector */
-div.issue div.subject.ivc-chain p.ivc-anc::before,
-div.issue div.subject.ivc-chain .ivc-cur-row::before {
-  content: ""; position: absolute; inset-inline-start: 3px; inset-block-start: 50%; transform: translateY(-50%); z-index: 1;
-  inline-size: 12px; block-size: 12px; border-radius: 50%; background: var(--ivc-accent); box-shadow: 0 0 0 4px var(--ivc-tint);
+div.issue div.subject.ivc-chain .ivc-cur-row {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin: 0 0 9px; padding: 7px 12px; box-sizing: border-box;
+  background: var(--ivc-tint); border: 1px solid var(--ivc-line); border-inline-start: 5px solid var(--ivc-accent); border-radius: 11px;
+  box-shadow: 0 1px 3px rgba(30, 58, 95, 0.07);
 }
-div.issue div.subject.ivc-chain p.ivc-anc::after {
-  content: ""; position: absolute; inset-inline-start: 8px; inset-block-start: 50%; inline-size: 2px; block-size: 100%; background: #d5deeb;
+div.issue div.subject.ivc-chain p.ivc-anc { font-size: 13px; color: #475569; }
+div.issue div.subject.ivc-chain .ivc-cur-row { margin-block-end: 0; margin-inline-start: 26px; padding-block: 9px; background: #fff; border-color: var(--ivc-accent); border-width: 1.5px; border-inline-start-width: 6px;
+  box-shadow: 0 3px 10px rgba(30, 58, 95, 0.14); }
+
+/* elbow arrow from the parent into each child level */
+div.issue div.subject.ivc-chain div div > p.ivc-anc::before,
+div.issue div.subject.ivc-chain div div > .ivc-cur-row::before {
+  content: ""; position: absolute; inset-inline-end: 100%; inset-block-start: -10px; inline-size: 21px; block-size: calc(50% + 10px);
+  box-sizing: border-box; border-inline-start: 2px solid var(--ivc-accent); border-block-end: 2px solid var(--ivc-accent);
 }
-/* tracker and id, each in its own chip */
+div.issue div.subject.ivc-chain div div > p.ivc-anc:dir(rtl)::before,
+div.issue div.subject.ivc-chain div div > .ivc-cur-row:dir(rtl)::before { border-end-start-radius: 9px; }
+div.issue div.subject.ivc-chain div div > p.ivc-anc:dir(ltr)::before,
+div.issue div.subject.ivc-chain div div > .ivc-cur-row:dir(ltr)::before { border-end-start-radius: 9px; }
+div.issue div.subject.ivc-chain div div > p.ivc-anc::after,
+div.issue div.subject.ivc-chain div div > .ivc-cur-row::after {
+  content: ""; position: absolute; inset-block-start: 50%; transform: translateY(-50%); inline-size: 0; block-size: 0;
+  border: 8px solid transparent; inset-inline-end: calc(100% - 1px);
+}
+div.issue div.subject.ivc-chain div div > p.ivc-anc:dir(rtl)::after,
+div.issue div.subject.ivc-chain div div > .ivc-cur-row:dir(rtl)::after { border-inline-start-color: var(--ivc-accent); border-inline-end-width: 0; }
+div.issue div.subject.ivc-chain div div > p.ivc-anc:dir(ltr)::after,
+div.issue div.subject.ivc-chain div div > .ivc-cur-row:dir(ltr)::after { border-inline-start-color: var(--ivc-accent); border-inline-end-width: 0; }
+
+/* id first, then tracker name: each in its own chip */
 div.issue div.subject.ivc-chain a.ivc-anc-link,
-div.issue div.subject.ivc-chain .ivc-cur-chips { display: inline-flex; align-items: center; gap: 6px; text-decoration: none !important; }
-div.issue div.subject.ivc-chain .ivc-anc-tr {
-  padding: 2px 11px; border-radius: 8px; background: var(--ivc-tint); border: 1px solid var(--ivc-line);
-  color: #1e3a5f; font-size: 12.5px; font-weight: 700; line-height: 1.6; text-decoration: none !important;
-}
+div.issue div.subject.ivc-chain .ivc-cur-chips { display: inline-flex; align-items: center; gap: 7px; text-decoration: none !important; }
 div.issue div.subject.ivc-chain .ivc-anc-id {
   direction: ltr; unicode-bidi: isolate; padding: 2px 10px; border-radius: 8px; background: var(--ivc-accent); color: #fff;
-  font-size: 12px; font-weight: 700; line-height: 1.6; letter-spacing: .2px; text-decoration: none !important;
-  box-shadow: 0 1px 2px rgba(30, 58, 95, 0.25);
+  font-size: 12.5px; font-weight: 700; line-height: 1.6; letter-spacing: .2px; text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(30, 58, 95, 0.3);
 }
-div.issue div.subject.ivc-chain a.ivc-anc-link:hover .ivc-anc-tr { background: #fff; border-color: var(--ivc-accent); }
+div.issue div.subject.ivc-chain .ivc-anc-tr {
+  padding: 2px 11px; border-radius: 8px; background: #fff; border: 1px solid var(--ivc-line);
+  color: #1e3a5f; font-size: 12.5px; font-weight: 700; line-height: 1.6; text-decoration: none !important;
+}
+div.issue div.subject.ivc-chain a.ivc-anc-link:hover .ivc-anc-tr { border-color: var(--ivc-accent); }
 div.issue div.subject.ivc-chain a.ivc-anc-link:hover .ivc-anc-id { filter: brightness(1.12); }
 div.issue div.subject.ivc-chain .ivc-anc-sub { color: #64748b; font-size: 12px; }
 div.issue div.subject.ivc-chain .ivc-anc-project { padding: 1px 9px; border-radius: 999px; background: #f1f5f9; border: 1px solid #d5deeb; color: #64748b; font-size: 11px; }
+div.issue div.subject.ivc-chain .ivc-anc-done {
+  display: inline-flex; align-items: center; justify-content: center; inline-size: 18px; block-size: 18px; border-radius: 50%;
+  background: #16a34a; color: #fff; font-size: 11px; font-weight: 700; margin-inline-start: auto;
+}
 /* viewed issue: chips + the subject as a title */
-div.issue div.subject.ivc-chain .ivc-cur-row { padding-block: 8px 2px; }
 div.issue div.subject.ivc-chain h3.ivc-cur { margin: 0; padding: 0; font-size: 16px; color: #1e3a5f; }
