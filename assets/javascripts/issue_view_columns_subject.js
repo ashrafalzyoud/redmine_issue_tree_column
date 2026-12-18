@@ -96,6 +96,8 @@
     var itemTrackers = [];
     try { itemTrackers = JSON.parse($cfg.attr('data-item-trackers') || '[]'); } catch (e) { itemTrackers = []; }
     var itemFields = splitList($cfg.attr('data-item-fields'));
+    var nameRules = {};
+    try { JSON.parse($cfg.attr('data-name-rules') || '[]').forEach(function (r) { nameRules[r.tracker] = r.template; }); } catch (e) { nameRules = {}; }
     hideColumns(splitList($cfg.attr('data-hide-cols')));
     var $table = $('#issue_tree table.list.issues').first();
     var $tds = $table.find('> tbody > tr.issue > td.subject');
@@ -118,6 +120,17 @@
 
     // "tracker (general/sub/commitment)" for item-level rows
     function itemLabel(c, $td) {
+      // "tracker = {field}" rules: name the row after custom field values (e.g. the company), else keep the tracker name
+      var template = c.tracker && nameRules[c.tracker];
+      if (template) {
+        var complete = true, $row = $td.closest('tr');
+        var text = template.replace(/\{(\d+)\}/g, function (m, id) {
+          var v = $row.children('td.cf_' + id).text().replace(/\s+/g, ' ').trim();
+          if (!v) { complete = false; }
+          return v;
+        });
+        if (complete) { return text; }
+      }
       if (!c.tracker || itemTrackers.indexOf(c.tracker) < 0) { return c.tracker; }
       var $tr = $td.closest('tr');
       var vals = itemFields.map(function (f) { return $tr.children('td.' + f).text().trim(); }).filter(Boolean);

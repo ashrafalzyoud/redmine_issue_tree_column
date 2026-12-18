@@ -33,7 +33,8 @@ module IssueViewColumnsIssuesHelper
   end
 
   # Redmine returns ONLY the saved hash once the settings were saved, so new keys need their own defaults
-  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "", "client_filter_limit" => "200" }.freeze
+  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "", "client_filter_limit" => "200",
+                           "name_rules" => "شركة عطاءات={372}\nدفعة عطاءات=دفعة إلى {372}" }.freeze
 
   def ivc_setting(key)
     ivc_settings.key?(key) ? ivc_settings[key] : IVC_SETTING_DEFAULTS[key]
@@ -67,12 +68,31 @@ module IssueViewColumnsIssuesHelper
     ids.empty? ? [] : Tracker.where(id: ids).pluck(:name)
   end
 
+  # ---- name rules: "<tracker id or name> = <template>", one per line; {372} = value of custom field 372 ----
+  # e.g.  شركة عطاءات={372}   /   دفعة عطاءات=دفعة إلى {372}   (the row is named after the company instead of the tracker)
+  def ivc_name_rules
+    ivc_setting("name_rules").to_s.lines.filter_map do |line|
+      line = line.strip
+      next if line.empty? || line.start_with?("#") || !line.include?("=")
+      key, template = line.split("=", 2).map(&:strip)
+      key = Tracker.find_by(id: key.to_i)&.name.to_s if key =~ /\A\d+\z/
+      next if key.blank? || template.blank?
+      { tracker: key, template: template }
+    end
+  end
+
+  def ivc_name_rule_field_ids
+    ivc_name_rules.flat_map { |r| r[:template].scan(/\{(\d+)\}/).flatten.map(&:to_i) }.uniq
+  end
+
   # Columns for the label fields. Built straight from the custom fields (not from the parent issue's
   # project query) because the fields usually live in the items' project, not in the parent's project.
   # Rendered by Redmine and hidden by JS when the user did not choose them as visible columns.
   def ivc_item_label_columns(issue)
-    return [] unless ivc_item_label_active?
-    ids = ivc_item_field_ids
+    ids = []
+    ids += ivc_item_field_ids if ivc_item_label_active?
+    ids += ivc_name_rule_field_ids if ivc_subject_layout_enabled?
+    ids.uniq!
     return [] if ids.empty?
     fields = IssueCustomField.visible.where(id: ids).index_by(&:id)
     ids.filter_map { |id| fields[id] && QueryCustomFieldColumn.new(fields[id]) }

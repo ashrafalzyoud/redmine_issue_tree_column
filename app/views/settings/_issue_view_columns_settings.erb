@@ -33,6 +33,9 @@
     <%= text_field_tag 'settings[item_trackers]', settings['item_trackers'], size: 30 %> <em class="info">201-207,213-222</em></p>
   <p><label><%= l(:label_ivc_item_fields) %></label>
     <%= text_field_tag 'settings[item_fields]', settings['item_fields'], size: 30 %> <em class="info">536,537,418</em></p>
+  <p><label><%= l(:label_ivc_name_rules) %></label>
+    <%= text_area_tag 'settings[name_rules]', (settings.key?('name_rules') ? settings['name_rules'] : "شركة عطاءات={372}\nدفعة عطاءات=دفعة إلى {372}"), rows: 3, cols: 50, style: 'direction:rtl' %>
+    <em class="info"><%= l(:text_ivc_name_rules) %></em></p>
   <p><label><%= l(:label_ivc_header_fields) %></label>
     <%= text_field_tag 'settings[header_fields]', settings['header_fields'], size: 30 %> <em class="info"><%= l(:text_ivc_header_fields) %></em></p>
 

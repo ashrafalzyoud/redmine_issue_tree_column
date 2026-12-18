@@ -30,6 +30,8 @@ en:
   label_ivc_summary_l3: "Level 3 count"
   label_ivc_summary_l4: "Level 4 count"
   label_ivc_summary_enabled: "Show a summary table (level 3 and level 4 counts per item) under the subtasks"
+  label_ivc_name_rules: "Name rows of a tracker after a custom field"
+  text_ivc_name_rules: "One line per tracker: tracker id or name = template; {372} is the value of custom field 372. Example: Bidder={372}"
   label_ivc_filter_open: "Open"
   label_ivc_filter_closed: "Closed"
   label_ivc_filter_all: "All"

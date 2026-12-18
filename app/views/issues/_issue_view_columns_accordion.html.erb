@@ -11,7 +11,8 @@
       data: { project_label: l(:field_project), tracker_label: l(:field_tracker), header_fields: ivc_header_field_names.join(','), parent_project: @issue.project&.name.to_s,
               item_trackers: (ivc_item_label_active? ? ivc_item_tracker_names : []).to_json,
               item_fields: (ivc_item_label_active? ? ivc_item_field_names : []).join(','),
-              hide_cols: (ivc_item_label_active? ? ivc_item_hidden_column_names(@issue) : []).join(',') } %>
+              hide_cols: ivc_item_hidden_column_names(@issue).join(','),
+              name_rules: ivc_name_rules.to_json } %>
 <% end %>
 <% if !@issue.leaf? && ivc_status_filter_enabled? %>
   <% content_for :header_tags do %>

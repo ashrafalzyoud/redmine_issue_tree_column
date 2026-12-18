@@ -9,8 +9,8 @@
       <thead>
         <tr>
           <th><%= l(:label_ivc_summary_item) %></th>
-          <% if summary[:total3] > 0 %><th><span class="ivc-lv">3</span><%= summary[:name3] || l(:label_ivc_summary_l3) %></th><% end %>
-          <% if summary[:total4] > 0 %><th><span class="ivc-lv">4</span><%= summary[:name4] || l(:label_ivc_summary_l4) %></th><% end %>
+          <% if summary[:total3] > 0 %><th><%= summary[:name3] || l(:label_ivc_summary_l3) %></th><% end %>
+          <% if summary[:total4] > 0 %><th><%= summary[:name4] || l(:label_ivc_summary_l4) %></th><% end %>
         </tr>
       </thead>
       <tbody>
