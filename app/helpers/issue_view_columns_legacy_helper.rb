@@ -1,7 +1,7 @@
 # Only used on Redmine 5 (no configurable columns in core): renders the tables with our columns.
 module IssueViewColumnsLegacyHelper
   def render_descendants_tree(issue)
-    columns_list = ivc_configured_columns(issue)
+    columns_list = ivc_legacy_columns(issue)
     return super if columns_list.empty?
 
     rows = []
@@ -21,7 +21,7 @@ module IssueViewColumnsLegacyHelper
   end
 
   def render_issue_relations(issue, relations)
-    columns_list = ivc_configured_columns(issue)
+    columns_list = ivc_legacy_columns(issue)
     return super if columns_list.empty?
 
     manage_relations = User.current.allowed_to?(:manage_issue_relations, issue.project)
@@ -46,6 +46,14 @@ module IssueViewColumnsLegacyHelper
   end
 
   private
+
+  # chosen columns (+ hidden label columns); core look when nothing is configured and no label is needed
+  def ivc_legacy_columns(issue)
+    base = ivc_configured_columns(issue)
+    extras = ivc_item_label_columns(issue).reject { |c| base.map { |b| b.name.to_s }.include?(c.name.to_s) }
+    base = ivc_default_columns(issue) if base.empty? && extras.any?
+    base + extras
+  end
 
   def ivc_table_head(columns_list)
     ths = [content_tag("th", "", class: "checkbox"), content_tag("th", l(:field_subject), style: "text-align:left")]

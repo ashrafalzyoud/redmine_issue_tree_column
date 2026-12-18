@@ -13,3 +13,7 @@ en:
   label_ivc_accordion_enabled: "Allow collapsing and expanding the subtask tree"
   project_module_issue_view_columns: "Issue tree & columns"
   label_ivc_subject_layout_enabled: "Show subtask subject on one line: #id, subject, tracker and project chips (common subject moves to the column header)"
+  label_ivc_item_label: "Item label"
+  label_ivc_item_label_enabled: "Show item rows as: tracker name (field1/field2/field3)"
+  label_ivc_item_trackers: "Item tracker IDs (ranges allowed)"
+  label_ivc_item_fields: "Custom field IDs in label order"

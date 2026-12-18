@@ -22,9 +22,30 @@
 
   function chip(cls, text) { return $('<span>').addClass('ivc-chip ' + cls).attr('title', text).text(text); }
 
+  function splitList(v) { return String(v || '').split(',').filter(Boolean); }
+
+  // hide the helper columns (custom fields used only to build the item label)
+  function hideColumns(names) {
+    $('#issue_tree table.list.issues, #relations table.list.issues').each(function () {
+      var $table = $(this);
+      names.forEach(function (name) {
+        var $td = $table.find('> tbody > tr > td.' + name).first();
+        if (!$td.length) { return; }
+        var tdIndex = $td.index();
+        var offset = $table.find('> thead th').first().hasClass('checkbox') ? 0 : 1; // core header has no checkbox th
+        $table.find('> tbody > tr').each(function () { $(this).children('td').eq(tdIndex).addClass('ivc-hide-col'); });
+        $table.find('> thead tr').each(function () { $(this).children('th').eq(tdIndex - offset).addClass('ivc-hide-col'); });
+      });
+    });
+  }
+
   $(function () {
     var $cfg = $('.ivc-subject-config');
     if (!$cfg.length) { return; }
+    var itemTrackers = [];
+    try { itemTrackers = JSON.parse($cfg.attr('data-item-trackers') || '[]'); } catch (e) { itemTrackers = []; }
+    var itemFields = splitList($cfg.attr('data-item-fields'));
+    hideColumns(splitList($cfg.attr('data-hide-cols')));
     var $table = $('#issue_tree table.list.issues').first();
     var $tds = $table.find('> tbody > tr.issue > td.subject');
     if (!$tds.length) { return; }
@@ -39,17 +60,25 @@
       cells.every(function (c) { return c.project && c.project === cells[0].project; });
     var sameTracker = cells.every(function (c) { return c.tracker === cells[0].tracker; });
 
+    // "tracker (general/sub/commitment)" for item-level rows
+    function itemLabel(c, $td) {
+      if (!c.tracker || itemTrackers.indexOf(c.tracker) < 0) { return c.tracker; }
+      var $tr = $td.closest('tr');
+      var vals = itemFields.map(function (f) { return $tr.children('td.' + f).text().trim(); }).filter(Boolean);
+      return vals.length ? c.tracker + ' (' + vals.join('/') + ')' : c.tracker;
+    }
+
     $tds.each(function (i) {
       var c = cells[i], $td = $(this);
+      var label = itemLabel(c, $td);
       var $arrow = $td.find('> .ivc-arrow').detach();
       var $wrap = $('<span class="ivc-subj">');
       $wrap.append($('<a class="ivc-id">').attr('href', c.href).attr('title', c.title || null).text('#' + c.id));
       if (sameSubject) {
-        $wrap.append($('<span class="ivc-title">').text(c.tracker || ('#' + c.id)));
+        $wrap.append($('<span class="ivc-title">').text(label || ('#' + c.id)));
       } else {
         $wrap.append($('<span class="ivc-title">').text(c.subject || ''));
-        if (c.tracker && !sameTracker) { $wrap.append(chip('ivc-chip-tracker', c.tracker)); }
-        else if (c.tracker && sameTracker && cells.length === 1) { $wrap.append(chip('ivc-chip-tracker', c.tracker)); }
+        if (label && (!sameTracker || label !== c.tracker || cells.length === 1)) { $wrap.append(chip('ivc-chip-tracker', label)); }
       }
       if (c.project && !sameProject) { $wrap.append(chip('ivc-chip-project', c.project)); }
       $td.empty().append($arrow).append($wrap);

@@ -12,3 +12,7 @@ ar:
   label_ivc_accordion_enabled: "السماح بطي وفتح شجرة المهام الفرعية"
   project_module_issue_view_columns: "أعمدة وشجرة المهام الفرعية"
   label_ivc_subject_layout_enabled: "عرض موضوع المهمة الفرعية بسطر واحد: الرقم والموضوع وشرائح نوع البند والمشروع (والموضوع المشترك ينتقل لعنوان العمود)"
+  label_ivc_item_label: "عنوان بند العمل"
+  label_ivc_item_label_enabled: "عرض صفوف البنود بالشكل: اسم التراكر (حقل1/حقل2/حقل3)"
+  label_ivc_item_trackers: "أرقام تراكرز البنود (يمكن استخدام مدى)"
+  label_ivc_item_fields: "أرقام الحقول المخصصة بترتيب العرض"

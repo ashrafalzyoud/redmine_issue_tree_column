@@ -18,6 +18,16 @@
   <p><label><%= check_box_tag 'settings[subject_layout_enabled]', '1', settings['subject_layout_enabled'] != '0' %> <%= l(:label_ivc_subject_layout_enabled) %></label></p>
 </fieldset>
 
+<fieldset class="box">
+  <legend><%= l(:label_ivc_item_label) %></legend>
+  <%= hidden_field_tag 'settings[item_label_enabled]', '0', id: nil %>
+  <p><label><%= check_box_tag 'settings[item_label_enabled]', '1', settings['item_label_enabled'] != '0' %> <%= l(:label_ivc_item_label_enabled) %></label></p>
+  <p><label><%= l(:label_ivc_item_trackers) %></label>
+    <%= text_field_tag 'settings[item_trackers]', settings['item_trackers'], size: 30 %> <em class="info">201-207,213-222</em></p>
+  <p><label><%= l(:label_ivc_item_fields) %></label>
+    <%= text_field_tag 'settings[item_fields]', settings['item_fields'], size: 30 %> <em class="info">536,537,418</em></p>
+</fieldset>
+
 <style>
 .tabular.settings label {
     margin-left: 0px !important;
