@@ -78,9 +78,21 @@
     return common;
   }
 
+  // status text -> pill: green with a check mark for closed issues, amber with a dot for open ones
+  function statusPills() {
+    $('#issue_tree table.list.issues, #relations table.list.issues').find('> tbody > tr.issue > td.status').each(function () {
+      var $td = $(this), text = $td.text().trim();
+      if (!text || $td.find('.ivc-pill').length) { return; }
+      var closed = $td.closest('tr').hasClass('closed');
+      $td.empty().append($('<span class="ivc-pill">').addClass(closed ? 'ivc-pill-closed' : 'ivc-pill-open')
+        .text((closed ? '\u2713 ' : '\u25CF ') + text).attr('title', text));
+    });
+  }
+
   $(function () {
     var $cfg = $('.ivc-subject-config');
     if (!$cfg.length) { return; }
+    statusPills();
     var itemTrackers = [];
     try { itemTrackers = JSON.parse($cfg.attr('data-item-trackers') || '[]'); } catch (e) { itemTrackers = []; }
     var itemFields = splitList($cfg.attr('data-item-fields'));

@@ -90,8 +90,18 @@
 #relations table.list.issues tr.issue.context-menu-selection a:not(.ivc-id) { color: #1e3a5f !important; }
 #issue_tree table.list.issues tr.issue.context-menu-selection svg.icon-svg,
 #relations table.list.issues tr.issue.context-menu-selection svg.icon-svg { stroke: #1e3a5f !important; }
-#issue_tree table.list.issues tr.issue.closed > td,
-#relations table.list.issues tr.issue.closed > td { opacity: .72; }
+/* closed rows are calmer; the status pill stays at full strength */
+#issue_tree table.list.issues tr.issue.closed > td:not(.status):not(.buttons) > *,
+#relations table.list.issues tr.issue.closed > td:not(.status):not(.buttons) > * { opacity: .78; }
+#issue_tree table.list.issues tr.issue.closed > td:not(.status):not(.buttons):not(.subject),
+#relations table.list.issues tr.issue.closed > td:not(.status):not(.buttons):not(.subject) { color: #6b7a90; }
+#issue_tree table.list.issues tr.issue.closed .ivc-id,
+#relations table.list.issues tr.issue.closed .ivc-id { filter: saturate(.5); }
+
+.ivc-pill { display: inline-block; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
+  padding: 2px 11px; border-radius: 999px; border: 1px solid; font-size: 11.5px; font-weight: 600; line-height: 1.5; }
+.ivc-pill-open { color: #b45309; background: #fff7e6; border-color: #f8d9a0; }
+.ivc-pill-closed { color: #15803d; background: #e8f6ee; border-color: #b7e1c7; }
 
 /* inline padding on data cells; subject keeps core's per-level indent (idnt-N) */
 #issue_tree table.list.issues tr.issue > td:not(.subject):not(.checkbox),
