@@ -19,8 +19,6 @@
   <p><label><%= check_box_tag 'settings[status_filter_enabled]', '1', settings['status_filter_enabled'] != '0' %> <%= l(:label_ivc_status_filter_enabled) %></label></p>
   <%= hidden_field_tag 'settings[summary_enabled]', '0', id: nil %>
   <p><label><%= check_box_tag 'settings[summary_enabled]', '1', settings['summary_enabled'] != '0' %> <%= l(:label_ivc_summary_enabled) %></label></p>
-  <p><label><%= l(:label_ivc_summary_label_3) %></label> <%= text_field_tag 'settings[summary_label_l3]', settings['summary_label_l3'], size: 20 %>
-     <label><%= l(:label_ivc_summary_label_4) %></label> <%= text_field_tag 'settings[summary_label_l4]', settings['summary_label_l4'], size: 20 %></p>
   <p><label><%= l(:label_ivc_client_filter_limit) %></label>
     <%= number_field_tag 'settings[client_filter_limit]', (settings.key?('client_filter_limit') ? settings['client_filter_limit'] : 200), min: 0, size: 6 %>
     <em class="info"><%= l(:text_ivc_client_filter_limit) %></em></p>

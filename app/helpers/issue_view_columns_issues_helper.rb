@@ -118,10 +118,12 @@ module IssueViewColumnsIssuesHelper
     end
   end
 
-  # mode from ?subtasks=open|closed|all; default is open (all when nothing is open)
+  # mode from ?subtasks=open|closed|all; default: all for small trees, open for big ones (all when nothing is open)
   def ivc_subtasks_mode(issue)
     mode = params[:subtasks].to_s
     return mode if IVC_SUBTASK_MODES.include?(mode)
+    # small trees show everything (the browser switches instantly); big ones start with the open subtasks only
+    return "all" if ivc_client_filter?(issue)
     ivc_subtask_counts(issue)[:open] > 0 ? "open" : "all"
   end
 
@@ -162,11 +164,6 @@ module IssueViewColumnsIssuesHelper
     ivc_settings["summary_enabled"] != "0"
   end
 
-  def ivc_summary_label(level)
-    key = "summary_label_l#{level}"
-    ivc_settings[key].to_s.strip.presence || l("label_ivc_summary_l#{level}")
-  end
-
   # name of a direct child in the summary: tracker name, plus (general/sub/commitment) for work-item trackers
   def ivc_summary_item_name(child)
     name = child.tracker.name
@@ -178,10 +175,21 @@ module IssueViewColumnsIssuesHelper
     vals.empty? ? name : "#{name} (#{vals.map { |v| "\u2068#{v}\u2069" }.join(' / ')})"
   end
 
+  # column title = the tracker name(s) found at that level (e.g. "شركة عطاءات"); two at most
+  def ivc_summary_tracker_names(tracker_ids)
+    ids = tracker_ids.compact.tally.sort_by { |_, n| -n }.map(&:first)
+    names = Tracker.where(id: ids).index_by(&:id)
+    list = ids.filter_map { |id| names[id]&.name }
+    return nil if list.empty?
+    list.size > 2 ? "#{list.first(2).join(' / ')} …" : list.join(' / ')
+  end
+
   # { rows: [{ issue:, name:, l3:, l4: }], total3:, total4: } or nil when there is nothing to summarize
   def ivc_level_summary(issue)
     return nil if !ivc_summary_enabled? || issue.leaf?
-    pairs = issue.descendants.visible.reorder(nil).pluck(:id, :parent_id)
+    rows3 = issue.descendants.visible.reorder(nil).pluck(:id, :parent_id, :tracker_id)
+    pairs = rows3.map { |id, pid, _| [id, pid] }
+    tracker_of = rows3.to_h { |id, _, tid| [id, tid] }
     parent = pairs.to_h
     child_ids = pairs.select { |_, pid| pid == issue.id }.map(&:first)
     return nil if child_ids.empty? || child_ids.size > IVC_SUMMARY_MAX_ROWS
@@ -200,16 +208,20 @@ module IssueViewColumnsIssuesHelper
     end
     l3 = Hash.new(0)
     l4 = Hash.new(0)
+    trackers3 = []
+    trackers4 = []
     parent.each_key do |id|
       top, depth = find.call(id)
-      l3[top] += 1 if depth == 2
-      l4[top] += 1 if depth == 3
+      if depth == 2 then l3[top] += 1; trackers3 << tracker_of[id]
+      elsif depth == 3 then l4[top] += 1; trackers4 << tracker_of[id]
+      end
     end
     return nil if l3.empty? && l4.empty?
 
     children = Issue.where(id: child_ids).preload(:tracker, :custom_values).sort_by(&:lft)
     rows = children.map { |c| { issue: c, name: ivc_summary_item_name(c), l3: l3[c.id], l4: l4[c.id] } }
-    { rows: rows, total3: rows.sum { |r| r[:l3] }, total4: rows.sum { |r| r[:l4] } }
+    { rows: rows, total3: rows.sum { |r| r[:l3] }, total4: rows.sum { |r| r[:l4] },
+      name3: ivc_summary_tracker_names(trackers3), name4: ivc_summary_tracker_names(trackers4) }
   end
 
   def ivc_accordion_enabled?
