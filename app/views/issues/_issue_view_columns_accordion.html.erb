@@ -7,7 +7,7 @@
   <% content_for :header_tags do %>
     <%= javascript_include_tag 'issue_view_columns_subject', plugin: 'redmine_issue_tree_columns' %>
   <% end %>
-  <div class="ivc-subject-config" hidden></div>
+  <div class="ivc-subject-config" hidden data-project-label="<%= l(:field_project) %>"></div>
 <% end %>
 <% if ivc_accordion_active?(@issue) %>
   <% content_for :header_tags do %>

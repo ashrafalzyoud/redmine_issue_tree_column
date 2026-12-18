@@ -1,8 +1,9 @@
 // Re-draws the subject cell of the subtasks table on one line:
 //   [#id] subject  (tracker chip) (project chip)
-// When every subtask has the same subject, the subject moves to the column header
-//   "Subject (the common subject)"
-// and each row shows: [#id] tracker name (project chip).
+// Anything common to ALL rows moves to the column header instead of repeating in every row:
+//   same subject -> "Subject (the common subject)", rows show [#id] tracker name
+//   same project -> small second line in the header "Project: X", rows show no project chip
+// Different values stay in each row (subject, tracker chip, project chip).
 (function ($) {
   'use strict';
 
@@ -34,6 +35,8 @@
     var $headSubject = $table.find('> thead th').first();
     var sameSubject = cells.length > 1 && $headSubject.length &&
       cells.every(function (c) { return c.subject && c.subject === cells[0].subject; });
+    var sameProject = cells.length > 1 && $headSubject.length &&
+      cells.every(function (c) { return c.project && c.project === cells[0].project; });
     var sameTracker = cells.every(function (c) { return c.tracker === cells[0].tracker; });
 
     $tds.each(function (i) {
@@ -48,13 +51,18 @@
         if (c.tracker && !sameTracker) { $wrap.append(chip('ivc-chip-tracker', c.tracker)); }
         else if (c.tracker && sameTracker && cells.length === 1) { $wrap.append(chip('ivc-chip-tracker', c.tracker)); }
       }
-      if (c.project) { $wrap.append(chip('ivc-chip-project', c.project)); }
+      if (c.project && !sameProject) { $wrap.append(chip('ivc-chip-project', c.project)); }
       $td.empty().append($arrow).append($wrap);
     });
 
-    if (sameSubject) {
-      $table.addClass('ivc-common-subject');
-      $headSubject.text($headSubject.text().trim() + ' (' + cells[0].subject + ')');
+    if (sameSubject || sameProject) {
+      var label = $headSubject.text().trim();
+      $headSubject.empty().append(document.createTextNode(sameSubject ? label + ' (' + cells[0].subject + ')' : label));
+      if (sameProject) {
+        var projectLabel = $cfg.attr('data-project-label') || '';
+        $headSubject.append($('<span class="ivc-head-sub">').text((projectLabel ? projectLabel + ': ' : '') + cells[0].project));
+      }
+      $table.addClass('ivc-common-head');
     }
     $table.addClass('ivc-subject-done');
   });
