@@ -1,6 +1,7 @@
 # Only used on Redmine 5 (no configurable columns in core): renders the tables with our columns.
 module IssueViewColumnsLegacyHelper
   def render_descendants_tree(issue)
+    issue = ivc_scope_subtasks(issue)
     columns_list = ivc_legacy_columns(issue)
     return super if columns_list.empty?
 

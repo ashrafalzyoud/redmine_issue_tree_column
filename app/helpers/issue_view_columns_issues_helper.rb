@@ -98,6 +98,55 @@ module IssueViewColumnsIssuesHelper
     ivc_settings["status_filter_enabled"] != "0"
   end
 
+  # ---- Open / Closed / All, done in SQL so closed subtasks are not even loaded or rendered ----
+  IVC_SUBTASK_MODES = %w[open closed all].freeze
+
+  # Redmine 7 core: render the subtasks of the (scoped) issue.
+  def render_descendants_tree(issue)
+    super(ivc_scope_subtasks(issue))
+  end
+
+  # { open: n, closed: n, all: n } for the subtasks the user may see (one grouped query)
+  def ivc_subtask_counts(issue)
+    @ivc_subtask_counts ||= begin
+      grouped = issue.descendants.visible.joins(:status).group("#{IssueStatus.table_name}.is_closed").count
+      grouped = grouped.transform_keys { |k| ActiveModel::Type::Boolean.new.cast(k) }
+      open = grouped[false].to_i
+      closed = grouped[true].to_i
+      { open: open, closed: closed, all: open + closed }
+    end
+  end
+
+  # mode from ?subtasks=open|closed|all; default is open (all when nothing is open)
+  def ivc_subtasks_mode(issue)
+    mode = params[:subtasks].to_s
+    return mode if IVC_SUBTASK_MODES.include?(mode)
+    ivc_subtask_counts(issue)[:open] > 0 ? "open" : "all"
+  end
+
+  def ivc_scope_subtasks(issue)
+    return issue if issue.is_a?(RedmineIssueViewColumns::ScopedIssue)
+    return issue if !ivc_status_filter_enabled? || issue.leaf?
+    mode = ivc_subtasks_mode(issue)
+    return issue if mode == "all"
+
+    RedmineIssueViewColumns::ScopedIssue.new(issue, ivc_filtered_descendants(issue, mode))
+  end
+
+  # Descendants whose status matches the mode, plus their ancestors (so a closed parent of an open child stays
+  # visible and the tree keeps its shape). Uses the nested-set columns: only 4 small columns of all rows are read.
+  def ivc_filtered_descendants(issue, mode)
+    want_closed = (mode == "closed")
+    rows = issue.descendants.visible.joins(:status).pluck(:id, :lft, :rgt, "#{IssueStatus.table_name}.is_closed")
+    rows.each { |r| r[3] = ActiveModel::Type::Boolean.new.cast(r[3]) }
+    matching_lfts = rows.select { |r| r[3] == want_closed }.map { |r| r[1] }.sort
+    ids = rows.select do |id, lft, rgt, _|
+      i = matching_lfts.bsearch_index { |x| x >= lft } # first matching row at or after this row
+      i && matching_lfts[i] <= rgt
+    end.map(&:first)
+    issue.descendants.where(id: ids)
+  end
+
   def ivc_accordion_enabled?
     ivc_settings["accordion_enabled"] != "0"
   end
