@@ -28,6 +28,44 @@
     <%= text_field_tag 'settings[item_fields]', settings['item_fields'], size: 30 %> <em class="info">536,537,418</em></p>
   <p><label><%= l(:label_ivc_header_fields) %></label>
     <%= text_field_tag 'settings[header_fields]', settings['header_fields'], size: 30 %> <em class="info"><%= l(:text_ivc_header_fields) %></em></p>
+
+  <%# check the saved field/tracker ids: a field that does not exist, or is not enabled on every item tracker, shows empty cells %>
+  <%
+    ivc_ids = lambda do |str|
+      str.to_s.split(/[\s,;]+/).flat_map do |part|
+        if part =~ /\A(\d+)-(\d+)\z/ then ($1.to_i..$2.to_i).to_a
+        elsif part =~ /\A\d+\z/ then [part.to_i]
+        else []
+        end
+      end.uniq
+    end
+    ivc_tracker_ids = ivc_ids.call(settings.key?('item_trackers') ? settings['item_trackers'] : '201-207,213-222')
+    ivc_trackers = Tracker.where(id: ivc_tracker_ids).to_a
+    ivc_warnings = []
+    ivc_missing_trackers = ivc_tracker_ids - ivc_trackers.map(&:id)
+    ivc_warnings << l(:text_ivc_warn_trackers_missing, ids: ivc_missing_trackers.join(', ')) if ivc_missing_trackers.any?
+    { l(:label_ivc_item_fields) => ivc_ids.call(settings.key?('item_fields') ? settings['item_fields'] : '536,537,418'),
+      l(:label_ivc_header_fields) => ivc_ids.call(settings['header_fields']) }.each do |ivc_label, ivc_field_ids|
+      ivc_field_ids.each do |ivc_id|
+        ivc_cf = IssueCustomField.find_by(id: ivc_id)
+        if ivc_cf.nil?
+          ivc_warnings << l(:text_ivc_warn_field_missing, field: ivc_label, id: ivc_id)
+        else
+          ivc_lacking = ivc_trackers.reject { |t| ivc_cf.tracker_ids.include?(t.id) }
+          if ivc_lacking.any? && ivc_trackers.any?
+            ivc_warnings << l(:text_ivc_warn_field_trackers, field: ivc_label, name: ivc_cf.name, id: ivc_id,
+                              trackers: ivc_lacking.map(&:name).first(5).join(', ') + (ivc_lacking.size > 5 ? " (+#{ivc_lacking.size - 5})" : ''))
+          end
+        end
+      end
+    end
+  %>
+  <% if ivc_warnings.any? %>
+    <div class="flash warning" style="margin-top:8px">
+      <strong><%= l(:text_ivc_warn_title) %></strong>
+      <ul style="margin:4px 0 0"><% ivc_warnings.each do |w| %><li><%= w %></li><% end %></ul>
+    </div>
+  <% end %>
 </fieldset>
 
 <style>

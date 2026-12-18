@@ -18,4 +18,8 @@ en:
   label_ivc_item_trackers: "Item tracker IDs (ranges allowed)"
   label_ivc_header_fields: "Fields moved to the header when equal in all rows"
   text_ivc_header_fields: "Custom field IDs separated by commas (e.g. 11,12,13)"
+  text_ivc_warn_title: "Warning: some settings will show empty values"
+  text_ivc_warn_trackers_missing: "Tracker IDs that do not exist: %{ids}"
+  text_ivc_warn_field_missing: "(%{field}) field %{id} does not exist or is not an issue custom field; it will be ignored"
+  text_ivc_warn_field_trackers: "(%{field}) field \"%{name}\" (%{id}) is not enabled on trackers: %{trackers}, so its value is empty on those items"
   label_ivc_item_fields: "Custom field IDs in label order"
