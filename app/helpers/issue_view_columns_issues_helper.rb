@@ -109,7 +109,8 @@ module IssueViewColumnsIssuesHelper
   # { open: n, closed: n, all: n } for the subtasks the user may see (one grouped query)
   def ivc_subtask_counts(issue)
     @ivc_subtask_counts ||= begin
-      grouped = issue.descendants.visible.joins(:status).group("#{IssueStatus.table_name}.is_closed").count
+      # reorder(nil): descendants is ordered by lft, which MySQL (only_full_group_by) rejects together with GROUP BY
+      grouped = issue.descendants.visible.reorder(nil).joins(:status).group("#{IssueStatus.table_name}.is_closed").count
       grouped = grouped.transform_keys { |k| ActiveModel::Type::Boolean.new.cast(k) }
       open = grouped[false].to_i
       closed = grouped[true].to_i
