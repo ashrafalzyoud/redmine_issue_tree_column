@@ -22,6 +22,8 @@ ar:
   text_ivc_warn_field_missing: "(%{field}) الحقل رقم %{id} غير موجود أو ليس حقل مهمة، وسيتم تجاهله"
   text_ivc_warn_field_trackers: "(%{field}) الحقل «%{name}» (%{id}) غير مفعّل على التراكرز: %{trackers}، فتظهر قيمته فارغة في هذه البنود"
   label_ivc_status_filter_enabled: "زر تبديل المفتوح / المغلق / الكل فوق جدول المهام الفرعية (الافتراضي: المفتوح)"
+  label_ivc_client_filter_limit: "أقصى عدد مهام فرعية للتبديل الفوري"
+  text_ivc_client_filter_limit: "أقل من هذا العدد: يُحمّل كل شي والتبديل فوري. أكثر: يُحمّل المطلوب فقط وتُحدَّث الجدول بدون إعادة تحميل الصفحة"
   label_ivc_filter_open: "مفتوحة"
   label_ivc_filter_closed: "مغلقة"
   label_ivc_filter_all: "الكل"

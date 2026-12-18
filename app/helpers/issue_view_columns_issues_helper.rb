@@ -33,7 +33,7 @@ module IssueViewColumnsIssuesHelper
   end
 
   # Redmine returns ONLY the saved hash once the settings were saved, so new keys need their own defaults
-  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "" }.freeze
+  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "", "client_filter_limit" => "200" }.freeze
 
   def ivc_setting(key)
     ivc_settings.key?(key) ? ivc_settings[key] : IVC_SETTING_DEFAULTS[key]
@@ -125,9 +125,16 @@ module IssueViewColumnsIssuesHelper
     ivc_subtask_counts(issue)[:open] > 0 ? "open" : "all"
   end
 
+  # small trees: the page holds every subtask and the browser switches Open / Closed / All instantly.
+  # big trees: the server renders only the chosen mode (see ivc_scope_subtasks).
+  def ivc_client_filter?(issue)
+    ivc_subtask_counts(issue)[:all] <= ivc_setting("client_filter_limit").to_i
+  end
+
   def ivc_scope_subtasks(issue)
     return issue if issue.is_a?(RedmineIssueViewColumns::ScopedIssue)
     return issue if !ivc_status_filter_enabled? || issue.leaf?
+    return issue if ivc_client_filter?(issue)
     mode = ivc_subtasks_mode(issue)
     return issue if mode == "all"
 

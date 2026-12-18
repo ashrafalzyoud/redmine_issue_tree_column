@@ -128,6 +128,8 @@
 .ivc-hide-col { display: none !important; }
 
 /* open / closed / all switch */
+table.list.issues.ivc-loading { opacity: .45; pointer-events: none; transition: opacity .15s; }
+.ivc-filter.ivc-busy button { cursor: progress; }
 tr.ivc-filtered { display: none !important; }
 .ivc-filter { display: inline-flex; margin-inline-start: 12px; vertical-align: middle; border: 1px solid #c9d6e8; border-radius: 999px; overflow: hidden; background: #fff; }
 .ivc-filter button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #1e3a5f; padding: 3px 12px; font-size: 12px; cursor: pointer; font-family: inherit; }

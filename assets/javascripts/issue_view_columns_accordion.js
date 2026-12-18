@@ -61,10 +61,10 @@
   };
   window.IssueViewColumnsAccordion = api;
 
-  $(function () {
-    var $control = $('.ivc-accordion-control');
+  // (re)build the row bookkeeping for the current table and apply the initial open/closed state
+  function build($control) {
     var $rows = $(ROWS);
-    if (!$control.length || !$rows.length) { return; }
+    if (!$rows.length) { return; }
 
     rows = $rows.get();
     lvl = rows.map(levelOf);
@@ -76,6 +76,7 @@
 
     // arrow (or spacer so subjects stay aligned) in front of every subject
     rows.forEach(function (tr, i) {
+      if ($(tr).find('td.subject > .ivc-arrow').length) { return; }
       var arrow = $('<span class="ivc-arrow"></span>').toggleClass('ivc-toggle', hasChild(i));
       $(tr).find('td.subject').first().prepend(arrow);
       if (hasChild(i)) { $(tr).addClass('ivc-haschild'); }
@@ -83,6 +84,13 @@
 
     var expand = String($control.data('expand')) === 'true';
     if (expand) { api.expandAll(); } else { api.collapseAll(); }
+  }
+
+  $(function () {
+    var $control = $('.ivc-accordion-control');
+    if (!$control.length || !$(ROWS).length) { return; }
+
+    build($control);
 
     $('#issue_tree').on('click', '.ivc-arrow.ivc-toggle', function () {
       var i = rows.indexOf($(this).closest('tr')[0]);
@@ -102,5 +110,8 @@
       var inTree = selected().length > 0;
       $('#context-menu li.ivc-accordion-item').toggle(inTree);
     });
+
+    // the subtasks table was replaced (Open / Closed / All switch)
+    $(document).on('ivc:reload', function () { build($control); });
   });
 })(jQuery);

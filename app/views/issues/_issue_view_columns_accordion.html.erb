@@ -20,7 +20,7 @@
   <% counts = ivc_subtask_counts(@issue) %>
   <%= tag.div '', class: 'ivc-filter-config', hidden: true,
       data: { open: l(:label_ivc_filter_open), closed: l(:label_ivc_filter_closed), all: l(:label_ivc_filter_all),
-              mode: ivc_subtasks_mode(@issue),
+              mode: ivc_subtasks_mode(@issue), client: ivc_client_filter?(@issue),
               count_open: counts[:open], count_closed: counts[:closed], count_all: counts[:all] } %>
 <% end %>
 <% if ivc_accordion_active?(@issue) %>

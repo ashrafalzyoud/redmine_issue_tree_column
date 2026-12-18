@@ -89,7 +89,7 @@
     });
   }
 
-  $(function () {
+  function run() {
     var $cfg = $('.ivc-subject-config');
     if (!$cfg.length) { return; }
     statusPills();
@@ -161,5 +161,9 @@
       $table.addClass('ivc-common-head');
     }
     $table.addClass('ivc-subject-done');
-  });
+  }
+
+  $(run);
+  // the subtasks table was replaced (Open / Closed / All switch): process the new one
+  $(document).on('ivc:reload', run);
 })(jQuery);

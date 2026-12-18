@@ -23,6 +23,8 @@ en:
   text_ivc_warn_field_missing: "(%{field}) field %{id} does not exist or is not an issue custom field; it will be ignored"
   text_ivc_warn_field_trackers: "(%{field}) field \"%{name}\" (%{id}) is not enabled on trackers: %{trackers}, so its value is empty on those items"
   label_ivc_status_filter_enabled: "Open / Closed / All switch above the subtasks table (default: open)"
+  label_ivc_client_filter_limit: "Max subtasks for instant switching"
+  text_ivc_client_filter_limit: "Up to this many: everything is loaded and switching is instant. More: only the chosen status is loaded and the table is updated without reloading the page"
   label_ivc_filter_open: "Open"
   label_ivc_filter_closed: "Closed"
   label_ivc_filter_all: "All"
