@@ -1,0 +1,97 @@
+/* Subtasks / related issues drawn as a card; every tree level is its own coloured rectangle. */
+#issue_tree table.list.issues,
+#relations table.list.issues {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0 7px;
+  margin-block: 6px 4px;
+  padding: 6px 12px 8px;
+  background: linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  border: 1px solid #d5deeb;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(30, 58, 95, 0.08);
+}
+
+/* checkboxes stay in the DOM (context menu, accordion) but are not drawn */
+#issue_tree table.list.issues .checkbox,
+#relations table.list.issues .checkbox { display: none; }
+
+/* header bar: th cells + one pseudo cell that covers the buttons column */
+#issue_tree table.list.issues thead th,
+#relations table.list.issues thead th {
+  background: #1e3a5f;
+  color: #fff;
+  border: 0;
+  padding: 9px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+#issue_tree table.list.issues thead tr > th:first-child,
+#relations table.list.issues thead tr > th:first-child { border-start-start-radius: 9px; border-end-start-radius: 9px; }
+#issue_tree table.list.issues thead tr::after,
+#relations table.list.issues thead tr::after {
+  content: "";
+  display: table-cell;
+  inline-size: 1px;
+  background: #1e3a5f;
+  border-start-end-radius: 9px;
+  border-end-end-radius: 9px;
+}
+
+/* level palette (set per row, reused by the arrows) */
+#issue_tree table.list.issues tr.issue { --ivc-accent: #2563eb; --ivc-tint: #eff6ff; --ivc-line: #bfdbfe; }
+#issue_tree table.list.issues tr.issue.idnt-1 { --ivc-accent: #0d9488; --ivc-tint: #f0fdfa; --ivc-line: #99e6dc; }
+#issue_tree table.list.issues tr.issue.idnt-2 { --ivc-accent: #d97706; --ivc-tint: #fffbeb; --ivc-line: #fcd9a0; }
+#issue_tree table.list.issues tr.issue.idnt-3 { --ivc-accent: #7c3aed; --ivc-tint: #f5f3ff; --ivc-line: #d4c5fb; }
+#issue_tree table.list.issues tr.issue[class*="idnt-"]:not(.idnt-1):not(.idnt-2):not(.idnt-3) {
+  --ivc-accent: #e11d48; --ivc-tint: #fff1f2; --ivc-line: #fbb6c2;
+}
+#relations table.list.issues tr.issue { --ivc-accent: #64748b; --ivc-tint: #ffffff; --ivc-line: #d5deeb; }
+
+/* the rectangle */
+#issue_tree table.list.issues tr.issue > td,
+#relations table.list.issues tr.issue > td {
+  background-color: var(--ivc-tint);
+  background-image: none;               /* drop core's indent chevron, colours replace it */
+  border-block: 1px solid var(--ivc-line);
+  border-inline: 0;
+  padding-block: 9px;
+  vertical-align: middle;
+  transition: background-color .15s;
+}
+#issue_tree table.list.issues tr.issue > td:first-child:not(.checkbox),
+#issue_tree table.list.issues tr.issue > td.checkbox + td,
+#relations table.list.issues tr.issue > td:first-child:not(.checkbox),
+#relations table.list.issues tr.issue > td.checkbox + td {
+  border-inline-start: 5px solid var(--ivc-accent);
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+}
+#issue_tree table.list.issues tr.issue > td:last-child,
+#relations table.list.issues tr.issue > td:last-child {
+  border-inline-end: 1px solid var(--ivc-line);
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+}
+#issue_tree table.list.issues tr.issue > td.subject,
+#relations table.list.issues tr.issue > td.subject { text-align: start; font-weight: 500; }
+#issue_tree table.list.issues tr.issue > td.subject a,
+#relations table.list.issues tr.issue > td.subject a { color: #1e3a5f; }
+
+#issue_tree table.list.issues tr.issue:hover > td,
+#relations table.list.issues tr.issue:hover > td { background-color: #fff; box-shadow: 0 1px 6px rgba(30, 58, 95, 0.12); }
+#issue_tree table.list.issues tr.issue.context-menu-selection > td,
+#relations table.list.issues tr.issue.context-menu-selection > td { background-color: #dbeafe; }
+#issue_tree table.list.issues tr.issue.closed > td,
+#relations table.list.issues tr.issue.closed > td { opacity: .72; }
+
+/* inline padding on data cells; subject keeps core's per-level indent (idnt-N) */
+#issue_tree table.list.issues tr.issue > td:not(.subject):not(.checkbox),
+#relations table.list.issues tr.issue > td:not(.subject):not(.checkbox) { padding-inline: 10px; }
+#issue_tree table.list.issues tr.issue:not(.idnt) > td.subject,
+#relations table.list.issues tr.issue > td.subject { padding-inline-start: 12px; }
+#issue_tree table.list.issues tr.issue > td.subject { padding-inline-end: 10px; }
+
+/* keep Redmine's own spacing for the "add" / title line above the card */
+#issue_tree > p, #relations > p { margin-block-end: 2px; }

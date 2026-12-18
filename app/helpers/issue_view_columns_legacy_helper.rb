@@ -17,7 +17,7 @@ module IssueViewColumnsLegacyHelper
       rows << content_tag("tr", safe_join(cells), class: css)
     end
 
-    content_tag("table", ivc_table_head(columns_list, true) + content_tag("tbody", safe_join(rows)), class: "list issues odd-even")
+    content_tag("table", ivc_table_head(columns_list) + content_tag("tbody", safe_join(rows)), class: "list issues odd-even")
   end
 
   def render_issue_relations(issue, relations)
@@ -42,15 +42,14 @@ module IssueViewColumnsLegacyHelper
       content_tag("tr", safe_join(cells), id: "relation-#{relation.id}", class: css)
     end
 
-    content_tag("table", ivc_table_head(columns_list, true) + content_tag("tbody", safe_join(rows)), class: "list issues odd-even")
+    content_tag("table", ivc_table_head(columns_list) + content_tag("tbody", safe_join(rows)), class: "list issues odd-even")
   end
 
   private
 
-  def ivc_table_head(columns_list, with_actions)
+  def ivc_table_head(columns_list)
     ths = [content_tag("th", "", class: "checkbox"), content_tag("th", l(:field_subject), style: "text-align:left")]
     columns_list.each { |column| ths << content_tag("th", column.caption) }
-    ths << content_tag("th", l(:label_actions), style: "text-align:right") if with_actions
     content_tag("thead", content_tag("tr", safe_join(ths)))
   end
 end

@@ -1,6 +1,6 @@
 ar:
   label_select_columns: "اختر أعمدة المهام الفرعية والقضايا المرتبطة"
-  issue_view_columns_settings: "أعمدة القضية"
+  issue_view_columns_settings: "أعمدة وشجرة المهام"
   label_issue_columns_created_sucessfully: "تم تحديث الأعمدة بنجاح"
   list_all_expand: "فتح الكل"
   list_all_collapse: "طي الكل"
@@ -10,3 +10,4 @@ ar:
   field_subtasks_default_expand_limit_upper: "افتح شجرة المهام الفرعية تلقائياً إذا كان عددها لا يزيد على"
   label_ivc_accordion: "شجرة المهام الفرعية"
   label_ivc_accordion_enabled: "السماح بطي وفتح شجرة المهام الفرعية"
+  project_module_issue_view_columns: "أعمدة وشجرة المهام الفرعية"

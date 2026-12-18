@@ -1,6 +1,6 @@
 en:
   label_select_columns: "Select columns for subtasks and related issues"
-  issue_view_columns_settings: "Issue columns"
+  issue_view_columns_settings: "Issue tree & columns"
   label_issue_columns_created_sucessfully: "Columns updated successfully"
   label_actions: "Action"
   list_all_expand: "Expand All"
@@ -11,3 +11,4 @@ en:
   field_subtasks_default_expand_limit_upper: "Expand subtask tree automatically if it has at most this many subtasks"
   label_ivc_accordion: "Subtask tree"
   label_ivc_accordion_enabled: "Allow collapsing and expanding the subtask tree"
+  project_module_issue_view_columns: "Issue tree & columns"

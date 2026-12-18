@@ -1,10 +1,17 @@
 tr.issue.ivc-hidden { display: none; }
 
-.ivc-arrow { display: inline-block; width: 1.1em; text-align: center; }
-.ivc-arrow.ivc-toggle { cursor: pointer; user-select: none; }
+/* round toggle button, coloured by the row's level */
+.ivc-arrow { display: inline-block; inline-size: 22px; block-size: 22px; line-height: 22px; margin-inline-end: 6px;
+  text-align: center; vertical-align: middle; border-radius: 6px; }
+.ivc-arrow.ivc-toggle { cursor: pointer; user-select: none; color: var(--ivc-accent, #2563eb);
+  background: rgba(255, 255, 255, .85); border: 1px solid var(--ivc-line, #bfdbfe); }
+.ivc-arrow.ivc-toggle:hover { background: var(--ivc-accent, #2563eb); color: #fff; }
 tr.ivc-open > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25BE"; }
 tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25B8"; }
 [dir="rtl"] tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25C2"; }
 
+/* expand / collapse pills */
 .ivc-accordion-control.ivc-links { display: inline-block; margin-inline-start: 1em; font-size: 0.9em; }
-.ivc-accordion-control.ivc-links a { margin-inline-end: 0.8em; }
+.ivc-accordion-control.ivc-links a { display: inline-block; margin-inline-end: 6px; padding: 1px 10px;
+  border: 1px solid #c7d3e3; border-radius: 999px; background: #fff; color: #1e3a5f; text-decoration: none; }
+.ivc-accordion-control.ivc-links a:hover { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }

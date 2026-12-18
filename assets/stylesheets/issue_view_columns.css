@@ -1,12 +1,47 @@
-#available_settings_issue_view_default_columns,
-#selected_settings_issue_view_default_columns,
-#available_c,
-#selected_c {
-    width: 250px !important;
+/* ---- column picker (project tab + global settings): available | arrows | selected | order arrows ---- */
+.ivc-picker {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 0 14px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
 }
+.ivc-picker .query-columns label {
+  display: block;
+  margin-block-end: 6px;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+.ivc-picker .query-columns select {
+  inline-size: 100%;
+  min-block-size: 260px;
+  border: 1px solid #c7d3e3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 4px;
+}
+.ivc-picker div.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.ivc-picker div.buttons button {
+  inline-size: 40px;
+  block-size: 34px;
+  margin: 0;
+  border: 1px solid #c7d3e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e3a5f;
+  cursor: pointer;
+}
+.ivc-picker div.buttons button:hover { background: #e8f0fe; border-color: #2563eb; }
 
 @media screen and (max-width: 799px) {
-    table.list.issues>tbody>tr:first-child {
-        display: none;
-    }
+  .ivc-picker { grid-template-columns: 1fr; gap: 10px 0; }
+  .ivc-picker div.buttons { flex-direction: row; justify-content: center; }
 }

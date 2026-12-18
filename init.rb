@@ -1,5 +1,5 @@
 Redmine::Plugin.register :redmine_issue_tree_columns do
-  name "Redmine Issue View Columns"
+  name "Redmine Issue Tree Columns"
   author "Ashraf Alzyoud (merge); based on work by Kenan Dervišević and Ryuta Tobita"
   description "Per-project columns for subtasks and related issues on the issue page, plus collapsible subtask tree"
   version "2.0.0"
