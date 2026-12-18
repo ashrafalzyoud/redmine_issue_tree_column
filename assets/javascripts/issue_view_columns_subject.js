@@ -39,6 +39,21 @@
     });
   }
 
+  // custom-field columns that are EMPTY in every row (field not available on these trackers, or added by mistake)
+  function hideEmptyColumns($table) {
+    var $rows = $table.find('> tbody > tr.issue');
+    if (!$rows.length) { return; }
+    var offset = $table.find('> thead th').first().hasClass('checkbox') ? 0 : 1;
+    $rows.first().children('td').each(function () {
+      if (!/(?:^|\s)cf_\d+(?:\s|$)/.test(this.className) || $(this).hasClass('ivc-hide-col')) { return; }
+      var idx = $(this).index();
+      var empty = $rows.toArray().every(function (r) { return !$(r).children('td').eq(idx).text().trim(); });
+      if (!empty) { return; }
+      $rows.each(function () { $(this).children('td').eq(idx).addClass('ivc-hide-col'); });
+      $table.find('> thead tr').first().children('th').eq(idx - offset).addClass('ivc-hide-col');
+    });
+  }
+
   // ONLY the custom-field columns chosen in the settings (data-header-fields) move to the header, and only when
   // all their non-empty values are the SAME (rows where the field is empty are ignored) ("Name: value")
   function extractCommonColumns($table, allowed) {
@@ -73,6 +88,7 @@
     var $table = $('#issue_tree table.list.issues').first();
     var $tds = $table.find('> tbody > tr.issue > td.subject');
     if (!$tds.length) { return; }
+    hideEmptyColumns($table);
     var commons = extractCommonColumns($table, splitList($cfg.attr('data-header-fields')));
 
     var cells = $tds.map(function () { return parseCell($(this)); }).get();
