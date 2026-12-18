@@ -184,13 +184,13 @@ div.issue div.subject.ivc-chain .ivc-cur-row {
   box-shadow: 0 1px 3px rgba(30, 58, 95, 0.07);
 }
 div.issue div.subject.ivc-chain p.ivc-anc { font-size: 13px; color: #475569; }
-div.issue div.subject.ivc-chain .ivc-cur-row { margin-block-end: 0; margin-inline-start: 26px; padding-block: 9px; background: #fff; border-color: var(--ivc-accent); border-width: 1.5px; border-inline-start-width: 6px;
+div.issue div.subject.ivc-chain .ivc-cur-row { --ivc-bar: 6px; margin-block-end: 0; margin-inline-start: 26px; padding-block: 9px; background: #fff; border-color: var(--ivc-accent); border-width: 1.5px; border-inline-start-width: 6px;
   box-shadow: 0 3px 10px rgba(30, 58, 95, 0.14); }
 
 /* elbow arrow from the parent into each child level */
 div.issue div.subject.ivc-chain div div > p.ivc-anc::before,
 div.issue div.subject.ivc-chain div div > .ivc-cur-row::before {
-  content: ""; position: absolute; inset-inline-end: 100%; inset-block-start: -10px; inline-size: 21px; block-size: calc(50% + 10px);
+  content: ""; position: absolute; inset-inline-end: calc(100% + var(--ivc-bar, 5px)); inset-block-start: -10px; inline-size: 21px; block-size: calc(50% + 10px);
   box-sizing: border-box; border-inline-start: 2px solid var(--ivc-accent); border-block-end: 2px solid var(--ivc-accent);
 }
 div.issue div.subject.ivc-chain div div > p.ivc-anc:dir(rtl)::before,
@@ -200,7 +200,7 @@ div.issue div.subject.ivc-chain div div > .ivc-cur-row:dir(ltr)::before { border
 div.issue div.subject.ivc-chain div div > p.ivc-anc::after,
 div.issue div.subject.ivc-chain div div > .ivc-cur-row::after {
   content: ""; position: absolute; inset-block-start: 50%; transform: translateY(-50%); inline-size: 0; block-size: 0;
-  border: 8px solid transparent; inset-inline-end: calc(100% - 1px);
+  border: 8px solid transparent; inset-inline-end: calc(100% + var(--ivc-bar, 5px));
 }
 div.issue div.subject.ivc-chain div div > p.ivc-anc:dir(rtl)::after,
 div.issue div.subject.ivc-chain div div > .ivc-cur-row:dir(rtl)::after { border-inline-start-color: var(--ivc-accent); border-inline-end-width: 0; }
