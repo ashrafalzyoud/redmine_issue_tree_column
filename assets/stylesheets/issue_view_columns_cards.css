@@ -48,6 +48,9 @@
   --ivc-accent: #e11d48; --ivc-tint: #fff1f2; --ivc-line: #fbb6c2;
 }
 #relations table.list.issues tr.issue { --ivc-accent: #64748b; --ivc-tint: #ffffff; --ivc-line: #d5deeb; }
+/* closed / fully paid rows (any level): yellow background; the level colour stays on the side bar and the id chip */
+#issue_tree table.list.issues tr.issue.closed,
+#relations table.list.issues tr.issue.closed { --ivc-tint: #fef9c3; --ivc-line: #f5de6b; }
 
 /* the rectangle */
 #issue_tree table.list.issues tr.issue > td,
