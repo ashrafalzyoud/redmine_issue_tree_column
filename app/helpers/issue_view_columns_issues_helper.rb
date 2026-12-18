@@ -94,6 +94,10 @@ module IssueViewColumnsIssuesHelper
     ivc_settings["subject_layout_enabled"] != "0"
   end
 
+  def ivc_status_filter_enabled?
+    ivc_settings["status_filter_enabled"] != "0"
+  end
+
   def ivc_accordion_enabled?
     ivc_settings["accordion_enabled"] != "0"
   end

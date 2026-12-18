@@ -15,6 +15,8 @@
   <%= hidden_field_tag 'settings[accordion_enabled]', '0', id: nil %>
   <label><%= check_box_tag 'settings[accordion_enabled]', '1', settings['accordion_enabled'] != '0' %> <%= l(:label_ivc_accordion_enabled) %></label>
   <%= hidden_field_tag 'settings[subject_layout_enabled]', '0', id: nil %>
+  <%= hidden_field_tag 'settings[status_filter_enabled]', '0', id: nil %>
+  <p><label><%= check_box_tag 'settings[status_filter_enabled]', '1', settings['status_filter_enabled'] != '0' %> <%= l(:label_ivc_status_filter_enabled) %></label></p>
   <p><label><%= check_box_tag 'settings[subject_layout_enabled]', '1', settings['subject_layout_enabled'] != '0' %> <%= l(:label_ivc_subject_layout_enabled) %></label></p>
 </fieldset>
 

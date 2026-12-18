@@ -13,6 +13,13 @@
               item_fields: (ivc_item_label_active? ? ivc_item_field_names : []).join(','),
               hide_cols: (ivc_item_label_active? ? ivc_item_hidden_column_names(@issue) : []).join(',') } %>
 <% end %>
+<% if !@issue.leaf? && ivc_status_filter_enabled? %>
+  <% content_for :header_tags do %>
+    <%= javascript_include_tag 'issue_view_columns_filter', plugin: 'redmine_issue_tree_columns' %>
+  <% end %>
+  <%= tag.div '', class: 'ivc-filter-config', hidden: true,
+      data: { open: l(:label_ivc_filter_open), closed: l(:label_ivc_filter_closed), all: l(:label_ivc_filter_all) } %>
+<% end %>
 <% if ivc_accordion_active?(@issue) %>
   <% content_for :header_tags do %>
     <%= stylesheet_link_tag 'issue_view_columns_accordion', plugin: 'redmine_issue_tree_columns' %>
