@@ -26,6 +26,8 @@
     <%= text_field_tag 'settings[item_trackers]', settings['item_trackers'], size: 30 %> <em class="info">201-207,213-222</em></p>
   <p><label><%= l(:label_ivc_item_fields) %></label>
     <%= text_field_tag 'settings[item_fields]', settings['item_fields'], size: 30 %> <em class="info">536,537,418</em></p>
+  <p><label><%= l(:label_ivc_header_fields) %></label>
+    <%= text_field_tag 'settings[header_fields]', settings['header_fields'], size: 30 %> <em class="info"><%= l(:text_ivc_header_fields) %></em></p>
 </fieldset>
 
 <style>

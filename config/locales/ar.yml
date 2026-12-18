@@ -15,4 +15,6 @@ ar:
   label_ivc_item_label: "عنوان بند العمل"
   label_ivc_item_label_enabled: "عرض صفوف البنود بالشكل: اسم التراكر (حقل1/حقل2/حقل3)"
   label_ivc_item_trackers: "أرقام تراكرز البنود (يمكن استخدام مدى)"
+  label_ivc_header_fields: "حقول تُنقل للعنوان إذا تطابقت في كل الصفوف"
+  text_ivc_header_fields: "أرقام الحقول المخصصة مفصولة بفاصلة (مثال: 11,12,13)"
   label_ivc_item_fields: "أرقام الحقول المخصصة بترتيب العرض"

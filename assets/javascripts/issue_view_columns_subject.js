@@ -39,15 +39,16 @@
     });
   }
 
-  // custom-field columns with the SAME non-empty value in every row move to the header ("Name: value")
-  function extractCommonColumns($table) {
+  // ONLY the custom-field columns chosen in the settings (data-header-fields) move to the header, and only when
+  // they have the SAME non-empty value in every row ("Name: value")
+  function extractCommonColumns($table, allowed) {
     var common = [];
     var $rows = $table.find('> tbody > tr.issue');
     if ($rows.length < 2) { return common; }
     var offset = $table.find('> thead th').first().hasClass('checkbox') ? 0 : 1;
     $rows.first().children('td').each(function () {
       var m = /(?:^|\s)cf_\d+(?:\s|$)/.exec(this.className);
-      if (!m || $(this).hasClass('ivc-hide-col')) { return; }
+      if (!m || $(this).hasClass('ivc-hide-col') || allowed.indexOf(m[0].trim()) < 0) { return; }
       var idx = $(this).index(), cls = m[0].trim();
       var vals = $rows.map(function () { return $(this).children('td').eq(idx).text().replace(/\s+/g, ' ').trim(); }).get();
       if (!vals[0] || !vals.every(function (v) { return v === vals[0]; })) { return; }
@@ -70,7 +71,7 @@
     var $table = $('#issue_tree table.list.issues').first();
     var $tds = $table.find('> tbody > tr.issue > td.subject');
     if (!$tds.length) { return; }
-    var commons = extractCommonColumns($table);
+    var commons = extractCommonColumns($table, splitList($cfg.attr('data-header-fields')));
 
     var cells = $tds.map(function () { return parseCell($(this)); }).get();
     if (cells.some(function (c) { return !c; })) { return; } // unknown markup: leave Redmine's own rendering

@@ -16,4 +16,6 @@ en:
   label_ivc_item_label: "Item label"
   label_ivc_item_label_enabled: "Show item rows as: tracker name (field1/field2/field3)"
   label_ivc_item_trackers: "Item tracker IDs (ranges allowed)"
+  label_ivc_header_fields: "Fields moved to the header when equal in all rows"
+  text_ivc_header_fields: "Custom field IDs separated by commas (e.g. 11,12,13)"
   label_ivc_item_fields: "Custom field IDs in label order"

@@ -33,7 +33,7 @@ module IssueViewColumnsIssuesHelper
   end
 
   # Redmine returns ONLY the saved hash once the settings were saved, so new keys need their own defaults
-  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418" }.freeze
+  IVC_SETTING_DEFAULTS = { "item_trackers" => "201-207,213-222", "item_fields" => "536,537,418", "header_fields" => "" }.freeze
 
   def ivc_setting(key)
     ivc_settings.key?(key) ? ivc_settings[key] : IVC_SETTING_DEFAULTS[key]
@@ -50,6 +50,11 @@ module IssueViewColumnsIssuesHelper
 
   def ivc_item_field_ids
     ivc_parse_id_list(ivc_setting("item_fields"))
+  end
+
+  # custom field columns that move to the table header when equal in every row (e.g. ["cf_11", "cf_12"])
+  def ivc_header_field_names
+    ivc_parse_id_list(ivc_setting("header_fields")).map { |id| "cf_#{id}" }
   end
 
   # custom field column names, in label order, e.g. ["cf_536", "cf_537", "cf_418"]
