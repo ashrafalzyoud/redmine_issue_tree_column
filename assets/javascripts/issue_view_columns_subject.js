@@ -65,7 +65,10 @@
       if (!c.tracker || itemTrackers.indexOf(c.tracker) < 0) { return c.tracker; }
       var $tr = $td.closest('tr');
       var vals = itemFields.map(function (f) { return $tr.children('td.' + f).text().trim(); }).filter(Boolean);
-      return vals.length ? c.tracker + ' (' + vals.join('/') + ')' : c.tracker;
+      // each number is a bidi-isolate so the first one (general item no.) sits first in reading direction
+      // (rightmost in RTL / Arabic, leftmost in LTR) instead of being merged into one left-to-right number run
+      var iso = vals.map(function (v) { return '\u2068' + v + '\u2069'; });
+      return iso.length ? c.tracker + ' (' + iso.join(' / ') + ')' : c.tracker;
     }
 
     $tds.each(function (i) {
