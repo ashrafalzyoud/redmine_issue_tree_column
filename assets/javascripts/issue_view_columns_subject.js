@@ -39,6 +39,27 @@
     });
   }
 
+  // custom-field columns with the SAME non-empty value in every row move to the header ("Name: value")
+  function extractCommonColumns($table) {
+    var common = [];
+    var $rows = $table.find('> tbody > tr.issue');
+    if ($rows.length < 2) { return common; }
+    var offset = $table.find('> thead th').first().hasClass('checkbox') ? 0 : 1;
+    $rows.first().children('td').each(function () {
+      var m = /(?:^|\s)cf_\d+(?:\s|$)/.exec(this.className);
+      if (!m || $(this).hasClass('ivc-hide-col')) { return; }
+      var idx = $(this).index(), cls = m[0].trim();
+      var vals = $rows.map(function () { return $(this).children('td').eq(idx).text().replace(/\s+/g, ' ').trim(); }).get();
+      if (!vals[0] || !vals.every(function (v) { return v === vals[0]; })) { return; }
+      var $th = $table.find('> thead tr').first().children('th').eq(idx - offset);
+      if (!$th.length) { return; }
+      common.push({ name: $th.text().trim(), value: vals[0] });
+      $rows.each(function () { $(this).children('td').eq(idx).addClass('ivc-hide-col'); });
+      $th.addClass('ivc-hide-col');
+    });
+    return common;
+  }
+
   $(function () {
     var $cfg = $('.ivc-subject-config');
     if (!$cfg.length) { return; }
@@ -49,6 +70,7 @@
     var $table = $('#issue_tree table.list.issues').first();
     var $tds = $table.find('> tbody > tr.issue > td.subject');
     if (!$tds.length) { return; }
+    var commons = extractCommonColumns($table);
 
     var cells = $tds.map(function () { return parseCell($(this)); }).get();
     if (cells.some(function (c) { return !c; })) { return; } // unknown markup: leave Redmine's own rendering
@@ -87,12 +109,15 @@
       $td.empty().append($arrow).append($wrap);
     });
 
-    if (sameSubject || sameProject) {
+    if (sameSubject || sameProject || commons.length) {
       var label = $headSubject.text().trim();
       $headSubject.empty().append(document.createTextNode(sameSubject ? label + ' (' + cells[0].subject + ')' : label));
       if (sameProject) {
         var projectLabel = $cfg.attr('data-project-label') || '';
         $headSubject.append($('<span class="ivc-head-sub">').text((projectLabel ? projectLabel + ': ' : '') + cells[0].project));
+      }
+      if (commons.length) {
+        $headSubject.append($('<span class="ivc-head-sub">').text(commons.map(function (c) { return c.name + ': ' + c.value; }).join('  ·  ')));
       }
       $table.addClass('ivc-common-head');
     }
