@@ -109,6 +109,11 @@
       $td.empty().append($arrow).append($wrap);
     });
 
+    // same tracker in every row and the subject stays in the rows: show the tracker once in the header
+    var trackerInHead = !sameSubject && cells.length > 1 && sameTracker && cells[0].tracker &&
+      itemTrackers.indexOf(cells[0].tracker) < 0;
+    if (trackerInHead) { commons.unshift({ name: $cfg.attr('data-tracker-label') || 'Tracker', value: cells[0].tracker }); }
+
     if (sameSubject || sameProject || commons.length) {
       var label = $headSubject.text().trim();
       $headSubject.empty().append(document.createTextNode(sameSubject ? label + ' (' + cells[0].subject + ')' : label));

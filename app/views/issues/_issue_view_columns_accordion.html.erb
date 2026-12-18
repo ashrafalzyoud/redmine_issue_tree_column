@@ -8,7 +8,7 @@
     <%= javascript_include_tag 'issue_view_columns_subject', plugin: 'redmine_issue_tree_columns' %>
   <% end %>
   <%= tag.div '', class: 'ivc-subject-config', hidden: true,
-      data: { project_label: l(:field_project),
+      data: { project_label: l(:field_project), tracker_label: l(:field_tracker),
               item_trackers: (ivc_item_label_active? ? ivc_item_tracker_names : []).to_json,
               item_fields: (ivc_item_label_active? ? ivc_item_field_names : []).join(','),
               hide_cols: (ivc_item_label_active? ? ivc_item_hidden_column_names(@issue) : []).join(',') } %>
