@@ -9,6 +9,7 @@ tr.issue.ivc-hidden { display: none; }
 tr.ivc-open > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25BE"; }
 tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25B8"; }
 /* RTL: the collapsed arrow points to the left (reading direction). Redmine marks RTL with body.rtl (and sometimes dir="rtl") */
+.ivc-rtl tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before,
 body.rtl tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before,
 html[dir="rtl"] tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before,
 [dir="rtl"] tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25C2"; }

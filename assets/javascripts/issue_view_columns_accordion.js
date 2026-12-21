@@ -65,6 +65,8 @@
   function build($control) {
     var $rows = $(ROWS);
     if (!$rows.length) { return; }
+    // the page direction is not always marked with dir="rtl" / body.rtl (themes set CSS direction): ask the browser
+    $('#issue_tree').toggleClass('ivc-rtl', window.getComputedStyle(document.body).direction === 'rtl');
 
     rows = $rows.get();
     lvl = rows.map(levelOf);
