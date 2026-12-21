@@ -8,7 +8,11 @@ tr.issue.ivc-hidden { display: none; }
 .ivc-arrow.ivc-toggle:hover { background: var(--ivc-accent, #2563eb); color: #fff; }
 tr.ivc-open > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25BE"; }
 tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25B8"; }
+/* RTL: the collapsed arrow points to the left (reading direction). Redmine marks RTL with body.rtl (and sometimes dir="rtl") */
+body.rtl tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before,
+html[dir="rtl"] tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before,
 [dir="rtl"] tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle::before { content: "\25C2"; }
+tr.ivc-closed > td.subject > .ivc-arrow.ivc-toggle:dir(rtl)::before { content: "\25C2"; }
 
 /* expand / collapse pills */
 .ivc-accordion-control.ivc-links { display: inline-block; margin-inline-start: 1em; font-size: 0.9em; }
