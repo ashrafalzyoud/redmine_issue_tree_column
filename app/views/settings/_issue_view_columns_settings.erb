@@ -5,7 +5,7 @@
   <legend>Select default columns for issue's subtasks and related issues:</legend>
     <div class="ivc-picker">
       <%= render_query_columns_selection(
-              IssueQuery.new(:column_names => Setting.plugin_redmine_issue_tree_columns["issue_view_default_columns"]),
+              IssueQuery.new(:column_names => RedmineIssueViewColumns::LegacySettings.default_columns),
               :name => 'settings[issue_view_default_columns]') %>
     </div>
 </fieldset>

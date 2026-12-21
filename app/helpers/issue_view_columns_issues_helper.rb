@@ -18,7 +18,7 @@ module IssueViewColumnsIssuesHelper
       else
         []
       end
-    idents = Array(ivc_settings["issue_view_default_columns"]) if idents.empty?
+    idents = RedmineIssueViewColumns::LegacySettings.default_columns if idents.empty?
     (idents - %w[tracker subject]).filter_map { |name| available.find { |c| c.name.to_s == name } }
   end
 
