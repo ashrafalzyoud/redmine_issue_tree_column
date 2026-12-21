@@ -111,7 +111,7 @@
     // Redmine omits the project name when the row is in the parent's project: fill it in so it is always known
     var parentProject = $cfg.attr('data-parent-project') || '';
     if (parentProject) { cells.forEach(function (c) { if (!c.project) { c.project = parentProject; } }); }
-    var $headSubject = $table.find('> thead th').first();
+    var $headSubject = $table.find('> thead th').not('.checkbox').first(); // Redmine 5 (legacy table) has an extra empty checkbox th first
     var sameSubject = cells.length > 1 && $headSubject.length &&
       cells.every(function (c) { return c.subject && c.subject === cells[0].subject; });
     var sameProject = cells.length > 1 && $headSubject.length &&
